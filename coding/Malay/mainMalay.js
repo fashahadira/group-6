@@ -15,15 +15,15 @@
 // 1. IMPORTS ---------------------------------------------------
 // loader.js (loadGLTF / loadAudio) is NOT used: loadGLTF cannot read Draco files, and loadAudio
 // never reports a missing file. We use GLTFLoader + DRACOLoader and THREE.AudioLoader instead.
-import * as T from "/group-6/libs/three.js-r132/build/three.module.js";
-import { GLTFLoader } from "/group-6/libs/three.js-r132/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "/group-6/libs/three.js-r132/examples/jsm/loaders/DRACOLoader.js";
+import * as T from "/libs/three.js-r132/build/three.module.js";
+import { GLTFLoader } from "/libs/three.js-r132/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "/libs/three.js-r132/examples/jsm/loaders/DRACOLoader.js";
 const THREE = window.MINDAR.IMAGE.THREE; // use MindAR's own copy of three.js
 const $ = (sel) => document.querySelector(sel);
 
 // 2. CONFIGURATION & FILE PATHS --------------------------------
-const TARGET_FILE = "/group-6/assets/targets/jambatanTamparuli.mind";
-const DRACO_PATH = "/group-6/libs/three.js-r132/examples/js/libs/draco/gltf/";
+const TARGET_FILE = "/assets/targets/jambatanTamparuli.mind";
+const DRACO_PATH = "/libs/three.js-r132/examples/js/libs/draco/gltf/";
 const DEFAULT_LANG = "ms";   // "ms" = Bahasa Melayu, "en" = English, "kdz" = Kadazandusun
 
 const PAGE_COUNT = 12;   // pictures inside the .mind file -> target index 0 to 11
@@ -89,9 +89,9 @@ const LANG_TEXT = {
 //                   its tap clip until it is tapped.
 // (These lines are the same in the 3 language pages: if you change a page, copy it to the other two.)
 // Page 1 (Target Index 0)
-const PAGE1_MODEL = "/group-6/assets/models/page1/page1.glb";
-const PAGE1_AUDIO = "/group-6/assets/sounds/sfx/village-sound.mp3";
-const PAGE1_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 1.mp3", en: "/group-6/assets/sounds/english/page 1.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-1.mp3" };
+const PAGE1_MODEL = "/assets/models/page1/page1.glb";
+const PAGE1_AUDIO = "/assets/sounds/sfx/village-sound.mp3";
+const PAGE1_NARRATOR = { ms: "/assets/sounds/malay/page 1.mp3", en: "/assets/sounds/english/page 1.mp3", kdz: "/assets/sounds/kadazandusun/Page-1.mp3" };
 const PAGE1_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE1_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE1_IDLE = ["rIdle1", "1Idle", "2Idle", "3Idle"];   // the idle clips that play from the start (one per character)
@@ -99,9 +99,9 @@ const PAGE1_TAP_HINT = { ms: "Ketik Robinson untuk lihat animasi", en: "Tap Robi
 const PAGE1_TAPS = [{ body: true, play: ["rTalking"], stop: ["rIdle1"], loop: false }];   // tap Robinson (the character rTalking moves): only his idle switches off
 
 // Page 2 (Target Index 1)
-const PAGE2_MODEL = "/group-6/assets/models/page2/page2.glb";
-const PAGE2_AUDIO = "/group-6/assets/sounds/sfx/village-sound.mp3";
-const PAGE2_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 2.mp3", en: "/group-6/assets/sounds/english/page 2.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-2.mp3" };
+const PAGE2_MODEL = "/assets/models/page2/page2.glb";
+const PAGE2_AUDIO = "/assets/sounds/sfx/village-sound.mp3";
+const PAGE2_NARRATOR = { ms: "/assets/sounds/malay/page 2.mp3", en: "/assets/sounds/english/page 2.mp3", kdz: "/assets/sounds/kadazandusun/Page-2.mp3" };
 const PAGE2_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE2_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE2_IDLE = ["rIdle2", "sIdle"];
@@ -109,95 +109,95 @@ const PAGE2_TAP_HINT = { ms: "Ketik mana-mana watak untuk lihat animasi", en: "T
 const PAGE2_TAPS = [{ body: true, play: ["rHappyWalk", "sWalk"], stop: ["rIdle2", "sIdle"], loop: false }];   // body: true = tap ANY part of EITHER character (no hit = any character): both leave idle
 
 // Page 3 (Target Index 2)
-const PAGE3_MODEL = "/group-6/assets/models/page3/page3.glb";
-const PAGE3_AUDIO = "/group-6/assets/sounds/sfx/relaxing_river.mp3";   // no background sound: the rustling bushes now play when Intang is TAPPED (see sfx below)
-const PAGE3_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 3.mp3", en: "/group-6/assets/sounds/english/page 3.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-3.mp3" };
+const PAGE3_MODEL = "/assets/models/page3/page3.glb";
+const PAGE3_AUDIO = "/assets/sounds/sfx/relaxing_river.mp3";   // no background sound: the rustling bushes now play when Intang is TAPPED (see sfx below)
+const PAGE3_NARRATOR = { ms: "/assets/sounds/malay/page 3.mp3", en: "/assets/sounds/english/page 3.mp3", kdz: "/assets/sounds/kadazandusun/Page-3.mp3" };
 const PAGE3_SCALE = { x: 0.065, y: 0.065, z: 0.065 };
 const PAGE3_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE3_IDLE = ["iIdle", "rWalking"];
 const PAGE3_TAP_HINT = { ms: "Ketik Intang untuk lihat animasi", en: "Tap Intang to see the animation", kdz: "Tap Intang to see the animation" };   // text at the top once the model is shown
 const PAGE3_TAPS = [
   { body: true, play: ["iLooking"], stop: ["iIdle"], loop: false,   // tap Intang (the character iLooking moves)
-    sfx: "/group-6/assets/sounds/sfx/rustling_bushes.mp3" },   // sfx = sound that plays when this tap happens
+    sfx: "/assets/sounds/sfx/rustling_bushes.mp3" },   // sfx = sound that plays when this tap happens
   // { hit: "robinson", play: ["wave"], stop: ["rWalking"], loop: false },   // example: tap a second character
 ];
 
 // Page 4 (Target Index 3)
-const PAGE4_MODEL = "/group-6/assets/models/page4/page4.glb";
+const PAGE4_MODEL = "/assets/models/page4/page4.glb";
 const PAGE4_AUDIO = null;
-const PAGE4_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 4.mp3", en: "/group-6/assets/sounds/english/page 4.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-4.mp3" };
+const PAGE4_NARRATOR = { ms: "/assets/sounds/malay/page 4.mp3", en: "/assets/sounds/english/page 4.mp3", kdz: "/assets/sounds/kadazandusun/Page-4.mp3" };
 const PAGE4_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE4_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE4_IDLE = null;
 const PAGE4_TAPS = [];
 
 // Page 5 (Target Index 4)
-const PAGE5_MODEL = "/group-6/assets/models/page5/page5.glb";
+const PAGE5_MODEL = "/assets/models/page5/page5.glb";
 const PAGE5_AUDIO = null;
-const PAGE5_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 5.mp3", en: "/group-6/assets/sounds/english/page 5.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-5.mp3" };
+const PAGE5_NARRATOR = { ms: "/assets/sounds/malay/page 5.mp3", en: "/assets/sounds/english/page 5.mp3", kdz: "/assets/sounds/kadazandusun/Page-5.mp3" };
 const PAGE5_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE5_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE5_IDLE = null;
 const PAGE5_TAPS = [];
 
 // Page 6 (Target Index 5)
-const PAGE6_MODEL = "/group-6/assets/models/page6/page6.glb";
+const PAGE6_MODEL = "/assets/models/page6/page6.glb";
 const PAGE6_AUDIO = null;
-const PAGE6_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 6.mp3", en: "/group-6/assets/sounds/english/page 6.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-6.mp3" };
+const PAGE6_NARRATOR = { ms: "/assets/sounds/malay/page 6.mp3", en: "/assets/sounds/english/page 6.mp3", kdz: "/assets/sounds/kadazandusun/Page-6.mp3" };
 const PAGE6_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE6_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE6_IDLE = null;
 const PAGE6_TAPS = [];
 
 // Page 7 (Target Index 6)
-const PAGE7_MODEL = "/group-6/assets/models/page7/page7.glb";
+const PAGE7_MODEL = "/assets/models/page7/page7.glb";
 const PAGE7_AUDIO = null;
-const PAGE7_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 7.mp3", en: "/group-6/assets/sounds/english/page 7.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-7.mp3" };
+const PAGE7_NARRATOR = { ms: "/assets/sounds/malay/page 7.mp3", en: "/assets/sounds/english/page 7.mp3", kdz: "/assets/sounds/kadazandusun/Page-7.mp3" };
 const PAGE7_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE7_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE7_IDLE = null;
 const PAGE7_TAPS = [];
 
 // Page 8 (Target Index 7)
-const PAGE8_MODEL = "/group-6/assets/models/page8/page8.glb";
+const PAGE8_MODEL = "/assets/models/page8/page8.glb";
 const PAGE8_AUDIO = null;
-const PAGE8_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 8.mp3", en: "/group-6/assets/sounds/english/page 8.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-8.mp3" };
+const PAGE8_NARRATOR = { ms: "/assets/sounds/malay/page 8.mp3", en: "/assets/sounds/english/page 8.mp3", kdz: "/assets/sounds/kadazandusun/Page-8.mp3" };
 const PAGE8_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE8_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE8_IDLE = null;
 const PAGE8_TAPS = [];
 
 // Page 9 (Target Index 8)
-const PAGE9_MODEL = "/group-6/assets/models/page9/page9.glb";
+const PAGE9_MODEL = "/assets/models/page9/page9.glb";
 const PAGE9_AUDIO = null;
-const PAGE9_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 9.mp3", en: "/group-6/assets/sounds/english/page 9.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-9.mp3" };
+const PAGE9_NARRATOR = { ms: "/assets/sounds/malay/page 9.mp3", en: "/assets/sounds/english/page 9.mp3", kdz: "/assets/sounds/kadazandusun/Page-9.mp3" };
 const PAGE9_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE9_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE9_IDLE = null;
 const PAGE9_TAPS = [];
 
 // Page 10 (Target Index 9)
-const PAGE10_MODEL = "/group-6/assets/models/page10/page10.glb";
+const PAGE10_MODEL = "/assets/models/page10/page10.glb";
 const PAGE10_AUDIO = null;
-const PAGE10_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 10.mp3", en: "/group-6/assets/sounds/english/page 10.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-10.mp3" };
+const PAGE10_NARRATOR = { ms: "/assets/sounds/malay/page 10.mp3", en: "/assets/sounds/english/page 10.mp3", kdz: "/assets/sounds/kadazandusun/Page-10.mp3" };
 const PAGE10_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE10_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE10_IDLE = null;
 const PAGE10_TAPS = [];
 
 // Page 11 (Target Index 10)
-const PAGE11_MODEL = "/group-6/assets/models/page11/page11.glb";
+const PAGE11_MODEL = "/assets/models/page11/page11.glb";
 const PAGE11_AUDIO = null;
-const PAGE11_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 11.mp3", en: "/group-6/assets/sounds/english/page 11.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-11.mp3" };
+const PAGE11_NARRATOR = { ms: "/assets/sounds/malay/page 11.mp3", en: "/assets/sounds/english/page 11.mp3", kdz: "/assets/sounds/kadazandusun/Page-11.mp3" };
 const PAGE11_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE11_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE11_IDLE = null;
 const PAGE11_TAPS = [];
 
 // Page 12 (Target Index 11)
-const PAGE12_MODEL = "/group-6/assets/models/page12/page12.glb";
+const PAGE12_MODEL = "/assets/models/page12/page12.glb";
 const PAGE12_AUDIO = null;
-const PAGE12_NARRATOR = { ms: "/group-6/assets/sounds/malay/page 12.mp3", en: "/group-6/assets/sounds/english/page 12.mp3", kdz: "/group-6/assets/sounds/kadazandusun/Page-12.mp3" };
+const PAGE12_NARRATOR = { ms: "/assets/sounds/malay/page 12.mp3", en: "/assets/sounds/english/page 12.mp3", kdz: "/assets/sounds/kadazandusun/Page-12.mp3" };
 const PAGE12_SCALE = { x: 0.045, y: 0.045, z: 0.045 };
 const PAGE12_POSITION = { x: 0, y: 0, z: 0 };
 const PAGE12_IDLE = null;

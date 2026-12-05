@@ -4,14 +4,14 @@
 // Uses OrbitControls (drag = turn, pinch / wheel = zoom). No camera or book needed.
 // Buttons (top right): LANGUAGE (screen text + narrator voice) and MUTE.
 // =============================================================
-import * as THREE from "/group-6/libs/three.js-r132/build/three.module.js";
-import { GLTFLoader } from "/group-6/libs/three.js-r132/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "/group-6/libs/three.js-r132/examples/jsm/loaders/DRACOLoader.js";
-import { OrbitControls } from "/group-6/libs/three.js-r132/examples/jsm/controls/OrbitControls.js";
+import * as THREE from "/libs/three.js-r132/build/three.module.js";
+import { GLTFLoader } from "/libs/three.js-r132/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "/libs/three.js-r132/examples/jsm/loaders/DRACOLoader.js";
+import { OrbitControls } from "/libs/three.js-r132/examples/jsm/controls/OrbitControls.js";
 const $ = (sel) => document.querySelector(sel);
 
 // 1. SETTINGS (same idea as the AR pages) ----------------------
-const DRACO_PATH = "/group-6/libs/three.js-r132/examples/js/libs/draco/gltf/";
+const DRACO_PATH = "/libs/three.js-r132/examples/js/libs/draco/gltf/";
 const NARRATOR_VOLUME = 1.0;
 const BACKGROUND_VOLUME = 0.3;
 const DEFAULT_LANG = "en";
@@ -25,30 +25,30 @@ const START_PAGE = 1;   // the page the 3D viewer opens on
 //          (the other idle clips, e.g. "rWalking", keep playing)
 // The model is resized automatically to fit the screen, so no scale is needed here.
 const page = (n, o = {}) => ({
-  model: `/group-6/assets/models/page ${n}.glb`, clips: null, audio: null,
-  narrator: { ms: `/group-6/assets/sounds/malay/page ${n}.mp3`, en: `/group-6/assets/sounds/english/page ${n}.mp3`, kdz: `/group-6/assets/sounds/kadazandusun/Page-${n}.mp3` },
+  model: `/assets/models/page ${n}.glb`, clips: null, audio: null,
+  narrator: { ms: `/assets/sounds/malay/page ${n}.mp3`, en: `/assets/sounds/english/page ${n}.mp3`, kdz: `/assets/sounds/kadazandusun/Page-${n}.mp3` },
   ...o,
 });
 const PAGES = [
   page(1, { 
-    model: "/group-6/assets/models/page1/page1.glb",
+    model: "/assets/models/page1/page1.glb",
     clips: ["rIdle1", "1Idle", "2Idle", "3Idle"],   // every character's idle clip: all play from the start
     tap: { body: true, play: ["rTalking"], stop: ["rIdle1"] },   // tap Robinson (the character rTalking moves): only his idle switches off
     tapHint: { ms: "Ketik Robinson untuk lihat animasi", en: "Tap Robinson to see the animation", kdz: "Tap Robinson to see the animation" },
-    audio: "/group-6/assets/sounds/sfx/village-sound.mp3" }),
+    audio: "/assets/sounds/sfx/village-sound.mp3" }),
   page(2, {
-    model: "/group-6/assets/models/page2/page2.glb",
+    model: "/assets/models/page2/page2.glb",
     clips: ["rIdle2", "sIdle"],
     tap: { body: true, play: ["rHappyWalk", "sWalk"], stop: ["rIdle2", "sIdle"] },   // body: true = tap ANY part of EITHER character: both leave idle
     tapHint: { ms: "Ketik mana-mana watak untuk lihat animasi", en: "Tap any character to see the animation", kdz: "Tap any character to see the animation" },
-    audio: "/group-6/assets/sounds/sfx/village-sound.mp3"}),
+    audio: "/assets/sounds/sfx/village-sound.mp3"}),
   page(3, { 
-    model: "/group-6/assets/models/page3/page3.glb", 
+    model: "/assets/models/page3/page3.glb", 
     clips: ["iIdle", "rWalking", "sWalk3"], 
     tap: { body: true, play: ["iLooking"], stop: ["iIdle"],   // tap Intang (the character iLooking moves); only iIdle stops: rWalking keeps playing
-    sfx: "/group-6/assets/sounds/sfx/rustling_bushes.mp3" },
+    sfx: "/assets/sounds/sfx/rustling_bushes.mp3" },
     tapHint: { ms: "Ketik Intang untuk lihat animasi", en: "Tap Intang to see the animation", kdz: "Tap Intang to see the animation" },
-    audio: "/group-6/assets/sounds/sfx/relaxing_river.mp3" }),
+    audio: "/assets/sounds/sfx/relaxing_river.mp3" }),
   page(4),
   page(5),
   page(6),
