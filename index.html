@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisah Legenda Jambatan Tamparuli | AR Storybook</title>
+<meta name="description" content="An interactive augmented reality storybook of the Jambatan Tamparuli legend from Sabah, in Bahasa Melayu, English and Kadazandusun.">
+<meta name="theme-color" content="#12452f">
+<meta property="og:title" content="Kisah Legenda Jambatan Tamparuli - AR Storybook">
+<meta property="og:description" content="Scan the book, meet the characters in 3D and listen to the legend in three languages.">
+<meta property="og:image" content="web/images/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312452f'/%3E%3Cpath d='M32 20c-6-4-14-4-20-2v28c6-2 14-2 20 2 6-4 14-4 20-2V18c-6-2-14-2-20 2Z' fill='%23f6dfb0' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- ONE navigator -->
+<header class="site-header">
+ <nav class="nav" aria-label="Main">
+  <a class="brand" href="#home">
+   <svg viewBox="0 0 80 56" aria-hidden="true"><path d="M40 12C28 4 12 4 4 8v40c8-4 24-4 36 4 12-8 28-8 36-4V8c-8-4-24-4-36 4Z" fill="#f6dfb0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M40 12v40" stroke="#fff" stroke-width="3"/></svg>
+   <span>Jambatan Tamparuli<small data-i18n="brand_sub">AR Storybook</small></span>
+  </a>
+  <div class="links" id="menu">
+   <a class="on" href="#home" data-i18n="nav_home">Home</a>
+   <a href="#synopsis" data-i18n="nav_synopsis">Synopsis</a>
+   <a href="#characters" data-i18n="nav_characters">Characters</a>
+   <a href="#ar" data-i18n="nav_ar">AR Experience</a>
+   <a href="#guide" data-i18n="nav_guide">Guide</a>
+  </div>
+  <div class="lang" role="group" aria-label="Website language"><button data-site-lang="ms" aria-pressed="false">BM</button><button data-site-lang="en" aria-pressed="true">EN</button></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+ </nav>
+</header>
+
+<!-- HOME / COVER -->
+<div class="hero-wrap" id="home">
+ <main class="hero" id="main">
+  <div class="cover">
+   <div class="book"><img src="web/images/cover.jpg" width="900" height="1277" alt="Book cover of Kisah Legenda Jambatan Tamparuli: an explorer and a Kadazandusun girl crossing a rope bridge"></div>
+  </div>
+  <div class="copy">
+   <span class="eyebrow light" data-i18n="hero_eyebrow">Sabah folklore · Augmented Reality</span>
+   <h1>Kisah Legenda<br>Jambatan Tamparuli</h1>
+   <div class="rule" aria-hidden="true"></div>
+   <p data-i18n="hero_desc">Discover the legend of Tamparuli Bridge through an interactive and exciting AR experience!</p>
+   <div class="modes">
+    <button class="mode ar" data-mode="ar"><svg class="i" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M4 13V6h7M29 6h7v7M36 27v7h-7M11 34H4v-7"/><text x="20" y="25" fill="#fff" stroke="none" font-size="12" font-weight="800" text-anchor="middle" font-family="Inter">AR</text></svg><b data-i18n="btn_ar">Start scanning (AR)</b><svg class="c" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="mode v3" data-mode="3d"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 35 12v16L20 36 5 28V12Z" fill="none" stroke="#12452f" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 20 35 12M20 20 5 12M20 20v16" stroke="#12452f" stroke-width="2.5"/></svg><b data-i18n="btn_3d">No book? View in 3D</b><svg class="c" viewBox="0 0 24 24" fill="none" stroke="#12452f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   </div>
+   <ul class="badges"><li data-i18n="badge1">Ages 5–10</li><li data-i18n="badge2">12 illustrated pages</li><li data-i18n="badge3">3 languages</li></ul>
+  </div>
+ </main>
+</div>
+
+<!-- SYNOPSIS -->
+<section class="block" id="synopsis"><div class="wrap syn">
+ <div class="syn-head">
+  <span class="eyebrow" data-i18n="syn_eyebrow">Synopsis</span>
+  <h2 data-i18n="syn_title">The legend of Tamparuli Bridge</h2>
+  <p class="lead" data-i18n="about_p1">Kisah Legenda Jambatan Tamparuli is an augmented reality children's folklore storybook inspired by the legend of the Tamparuli Bridge in Sabah, Borneo.</p>
+  <ul class="values" aria-label="Moral values">
+   <li data-i18n="v1">Honesty</li><li data-i18n="v2">Forgiveness</li><li data-i18n="v3">Love &amp; compassion</li>
+  </ul>
+ </div>
+ <article class="story">
+  <p data-i18n="syn1">Kisah ini mengisahkan tentang Robinson, seorang pegawai British di Tamparuli yang jatuh hati kepada Solungkoi, seorang gadis kampung yang jelita. Namun, Intang berasa sangat cemburu kerana cintanya kepada Solungkoi tidak dibalas.</p>
+  <p data-i18n="syn2">Pada masa yang sama, pembinaan Jambatan Tamparuli sering roboh akibat arus sungai yang deras. Odu, seorang bomoh kampung, memberitahu bahawa penunggu sungai meminta korban seorang gadis cantik. Niat jahat Intang bermula dan dia memaksa Odu menghantar surat kepada Robinson untuk memilih Solungkoi sebagai korban.</p>
+  <p data-i18n="syn3">Kerana takut dimarahi ketua dan kehilangan pekerjaannya, Robinson membuat keputusan sedih dengan mengorbankan Solungkoi. Sebelum tenggelam ke dalam air, Solungkoi bersumpah bahawa jambatan itu tidak akan berdiri kukuh selagi Robinson tidak bersatu dengannya.</p>
+  <p data-i18n="syn4">Oleh sebab terlalu sedih dan rasa bersalah, Robinson akhirnya terjun ke dalam sungai. Serta-merta, air sungai menjadi tenang dan jambatan akhirnya berjaya dibina dengan kukuh. Perbuatan jahat Intang pula terbongkar lalu dia ditangkap oleh pihak polis.</p>
+  <p data-i18n="syn5">Kini, Jambatan Tamparuli berdiri megah dan kisah pengorbanan Solungkoi terus diingati sehingga ke hari ini.</p>
+  <blockquote data-i18n="syn6">Semoga kisah ini dapat memberikan pengajaran kepada kita semua untuk sentiasa bersikap jujur, tidak berdendam, dan menghargai nilai kasih sayang dalam kehidupan.</blockquote>
+ </article>
+</div></section>
+
+<!-- CHARACTERS -->
+<section class="block alt" id="characters"><div class="wrap">
+ <div class="center-head">
+  <span class="eyebrow" data-i18n="ch_eyebrow">Characters</span>
+  <h2 data-i18n="ch_title">Meet the people of the legend</h2>
+  <p class="lead" data-i18n="ch_lead">Five characters shape the story. Each one also appears in 3D in the AR experience.</p>
+ </div>
+ <ul class="chars">
+  <li class="char c-sol"><figure><img src="web/images/characters/solungkoi.png" alt="Solungkoi, a young Kadazandusun woman in a black Sinuangga with gold trim" loading="lazy"></figure>
+   <div class="info"><span class="role" data-i18n="r_sol">Main character</span><h3>Solungkoi</h3><p data-i18n="d_sol">A kind and faithful young Kadazandusun woman in traditional Sinuangga and Tapi. Her tragic sacrifice lies at the heart of the legend.</p></div></li>
+  <li class="char c-rob"><figure><img src="web/images/characters/robinson.png" alt="Robinson, a British colonial officer in a tan pith helmet and khaki uniform" loading="lazy"></figure>
+   <div class="info"><span class="role" data-i18n="r_rob">Main character</span><h3>Robinson</h3><p data-i18n="d_rob">A responsible and ambitious British officer who loves Solungkoi, yet struggles to stand firm under pressure from his superiors.</p></div></li>
+  <li class="char c-int"><figure><img src="web/images/characters/intang.png" alt="Intang, a young local man in a white sleeveless shirt and purple sarong" loading="lazy"></figure>
+   <div class="info"><span class="role bad" data-i18n="r_int">Antagonist</span><h3>Intang</h3><p data-i18n="d_int">A jealous and vengeful young villager. He bribes Odu so that Solungkoi is chosen as the sacrifice.</p></div></li>
+  <li class="char c-odu"><figure><img src="web/images/characters/odu.png" alt="Odu, an elderly Kadazandusun priestess with silver hair and a wooden staff" loading="lazy"></figure>
+   <div class="info"><span class="role" data-i18n="r_odu">Bobolian (priestess)</span><h3>Odu</h3><p data-i18n="d_odu">The wise village priestess who relays the river spirit's demand, but lets greed sway her judgment.</p></div></li>
+  <li class="char c-tom"><figure><img src="web/images/characters/tombuakar.png" alt="Tombuakar, a hooded river spirit with a dark empty face" loading="lazy"></figure>
+   <div class="info"><span class="role" data-i18n="r_tom">River spirit</span><h3>Tombuakar</h3><p data-i18n="d_tom">A mysterious and unforgiving water spirit who stops the bridge from being built until a sacrifice is offered.</p></div></li>
+ </ul>
+</div></section>
+
+<!-- AR EXPERIENCE -->
+<section class="block" id="ar"><div class="wrap">
+ <div class="center-head">
+  <span class="eyebrow" data-i18n="ar_eyebrow">AR experience</span>
+  <h2 data-i18n="ar_title">Three simple steps</h2>
+  <p class="lead" data-i18n="about_p2">Read the printed book, then scan its pictures with your phone to see the characters appear in 3D, hear the story narrated, and discover Borneo heritage in a fun way.</p>
+ </div>
+ <ol class="steps">
+  <li class="card"><h3 data-i18n="s1_t">Choose your language</h3><p data-i18n="s1_p">Pick English, Bahasa Melayu or Kadazandusun. You can change it again at any time inside the AR screen.</p></li>
+  <li class="card"><h3 data-i18n="s2_t">Scan a picture</h3><p data-i18n="s2_p">Allow the camera and point it at any illustrated page of the book. Keep the whole picture on the screen.</p></li>
+  <li class="card"><h3 data-i18n="s3_t">Play and learn</h3><p data-i18n="s3_p">The character appears in 3D and the narrator tells the story. Drag to turn it and pinch to zoom in and out.</p></li>
+ </ol>
+ <ul class="feat"><li data-i18n="f1">3D animated characters</li><li data-i18n="f2">Narrator voice in 3 languages</li><li data-i18n="f3">Background sounds for each page</li><li data-i18n="f4">Mute and language buttons inside AR</li><li data-i18n="f5">Works in your phone browser, no app needed</li></ul>
+ <div class="cta">
+  <button class="mode ar" data-mode="ar"><svg class="i" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M4 13V6h7M29 6h7v7M36 27v7h-7M11 34H4v-7"/><text x="20" y="25" fill="#fff" stroke="none" font-size="12" font-weight="800" text-anchor="middle" font-family="Inter">AR</text></svg><b data-i18n="btn_ar">Start scanning (AR)</b></button>
+  <button class="mode v3" data-mode="3d"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 35 12v16L20 36 5 28V12Z" fill="none" stroke="#12452f" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 20 35 12M20 20 5 12M20 20v16" stroke="#12452f" stroke-width="2.5"/></svg><b data-i18n="btn_3d">No book? View in 3D</b></button>
+ </div>
+</div></section>
+
+<!-- GUIDE -->
+<section class="block alt" id="guide"><div class="wrap guide">
+ <div><span class="eyebrow" data-i18n="g_eyebrow">Guide</span><h2 data-i18n="g_title">Before you start</h2>
+  <ul><li data-i18n="g1">A phone or tablet with a camera</li><li data-i18n="g2">An internet connection</li><li data-i18n="g3">Allow camera access when your browser asks</li><li data-i18n="g4">Chrome on Android or Safari on iPhone</li><li data-i18n="g5">Good light, and hold the phone steady about 20–30 cm from the page</li></ul></div>
+ <div><h3 data-i18n="faq_t">Questions and answers</h3>
+  <details><summary data-i18n="q1">The camera does not start</summary><p data-i18n="a1">Allow camera access for this website, and make sure the address starts with https://.</p></details>
+  <details><summary data-i18n="q2">The 3D character does not appear</summary><p data-i18n="a2">Keep the whole picture inside the screen, in good light and without glare, then hold still for a moment.</p></details>
+  <details><summary data-i18n="q3">I cannot hear anything</summary><p data-i18n="a3">Turn up the phone volume, switch off silent mode, and check that the speaker button inside the AR screen is not muted.</p></details>
+  <details><summary data-i18n="q4">How do I change the language?</summary><p data-i18n="a4">Tap the globe button inside the AR screen. The text and the narrator voice change straight away.</p></details>
+  <details><summary data-i18n="q5">I do not have the book</summary><p data-i18n="a5">Choose “No book? View in 3D” to explore the characters on your screen.</p></details></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><h3>Kisah Legenda Jambatan Tamparuli</h3><p data-i18n="foot_p">An augmented reality folklore storybook for children, rooted in Borneo heritage.</p></div>
+ <div><h3>Universiti Malaysia Sabah</h3><p>Faculty of Computing and Informatics<br><span data-i18n="foot_g">Group 6 · Augmented Reality project</span></p></div></div>
+ <p class="copy-r">© 2026 Group 6 · UMS</p></footer>
+
+<noscript><p style="padding:20px;text-align:center">Please turn on JavaScript to use the AR storybook.</p></noscript>
+<script src="web/app.js"></script>
+</body></html>
