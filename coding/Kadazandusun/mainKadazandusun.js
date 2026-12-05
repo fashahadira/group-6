@@ -464,112 +464,35 @@ const rayHitsBody = (ray, body, THREE) => {
   return ray.intersectsBox(box.expandByScalar(margin));
 };
 
-
+// The MIDDLE of the model goes to the middle of a "holder"; the holder gets this page's
+// scale and position. Zooming changes the holder's scale, so the model stays where it is.
 const loadModel = (page) => {
   return new Promise((resolve, reject) => {
-
-    gltfLoader.load(
-      encodeURI(page.model),
-
-      // MODEL DOWNLOADED SUCCESSFULLY
-      (gltf) => {
-        try {
-          console.log("Downloaded model:", page.model);
-
-          const { box, parts } = measureModel(
-            gltf.scene,
-            gltf.animations
-          );
-
-          const center = box.getCenter(new T.Vector3());
-
-          gltf.scene.traverse((o) => {
-            o.frustumCulled = false;
-          });
-
-          gltf.scene.position.sub(center);
-
-          parts.forEach((p) => {
-            const size = p.box.getSize(new T.Vector3());
-
-            p.box
-              .translate(center.clone().negate())
-              .expandByVector(size.multiplyScalar(0.12));
-          });
-
-          const holder = new T.Group();
-
-          holder.add(gltf.scene);
-
-          holder.scale.set(
-            page.scale.x,
-            page.scale.y,
-            page.scale.z
-          );
-
-          holder.rotation.x = Math.PI / 2;
-
-          const halfHeight = (box.max.y - box.min.y) / 2;
-
-          holder.userData.half = halfHeight;
-
-          holder.position.set(
-            page.position.x,
-            page.position.y,
-            page.position.z + halfHeight * page.scale.y
-          );
-
-          const heads = findHeads(gltf.scene);
-          const bodies = findBodies(gltf.scene, heads);
-
-          console.log("Model processed successfully:", page.model);
-          console.log("Meshes:", parts.length);
-          console.log("Heads:", heads.length);
-          console.log("Bodies:", bodies.length);
-
-          resolve({
-            scene: holder,
-            animations: gltf.animations,
-            parts,
-            heads,
-            bodies
-          });
-
-        } catch (error) {
-          console.error(
-            "MODEL PROCESSING FAILED:",
-            page.model,
-            error
-          );
-
-          reject(error);
-        }
-      },
-
-      // DOWNLOAD PROGRESS
-      (xhr) => {
-        if (xhr.total) {
-          console.log(
-            "Model download:",
-            Math.round((xhr.loaded / xhr.total) * 100) + "%"
-          );
-        }
-      },
-
-      // DOWNLOAD ERROR
-      (error) => {
-        console.error(
-          "MODEL DOWNLOAD FAILED:",
-          page.model,
-          error
-        );
-
-        reject(error);
-      }
-    );
+    gltfLoader.load(encodeURI(page.model), (gltf) => {
+      const { box, parts } = measureModel(gltf.scene, gltf.animations);
+      const center = box.getCenter(new T.Vector3());
+      gltf.scene.traverse((o) => { o.frustumCulled = false; });   // skinned characters vanish on rotate/zoom if culled
+      gltf.scene.position.sub(center);
+      parts.forEach((p) => {                                   // part boxes follow the shift; a little extra room
+        const size = p.box.getSize(new T.Vector3());           // because characters move while they animate
+        p.box.translate(center.clone().negate()).expandByVector(size.multiplyScalar(0.12));
+      });
+      const holder = new T.Group();
+      holder.add(gltf.scene);
+      holder.scale.set(page.scale.x, page.scale.y, page.scale.z);
+      holder.rotation.x = Math.PI / 2;                        // lay the model flat: its "up" now points out of the page
+      const halfHeight = (box.max.y - box.min.y) / 2;         // half the model's height
+      holder.userData.half = halfHeight;
+      holder.position.set(page.position.x, page.position.y, page.position.z + halfHeight * page.scale.y);   // ground touches the page
+      console.log(`${page.model}\n  parts you can tap (use as "hit"):`, parts.map((p) => p.names[0]),
+        "\n  animation clips:", gltf.animations.map((c) => c.name));
+      const heads = findHeads(gltf.scene);                      // one tappable head per character (works for any rig)
+      const bodies = findBodies(gltf.scene, heads);             // one tappable body per character
+      console.log("heads you can tap:", heads.length, "| bodies you can tap:", bodies.length);
+      resolve({ scene: holder, animations: gltf.animations, parts, heads, bodies });
+    }, undefined, reject);
   });
 };
-
 
 // ANIMATIONS OF ONE PAGE (Tutorial 9: idle clip, tap -> another clip, blended with fadeOut / fadeIn)
 const setupAnimations = (state, config, model) => {
