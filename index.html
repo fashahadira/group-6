@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- 1. Head: page settings and SEO -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kisah Legenda Jambatan Tamparuli | AR Storybook</title>
+    <meta
+      name="description"
+      content="An interactive augmented reality storybook of the Jambatan Tamparuli legend from Sabah, in Bahasa Melayu, English and Kadazandusun."
+    />
+    <meta name="theme-color" content="#12452f" />
+    <meta property="og:title" content="Kisah Legenda Jambatan Tamparuli - AR Storybook" />
+    <meta
+      property="og:description"
+      content="Scan the book, meet the characters in 3D and listen to the legend in three languages."
+    />
+    <meta property="og:image" content="web/images/cover.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312452f'/%3E%3Cpath d='M32 20c-6-4-14-4-20-2v28c6-2 14-2 20 2 6-4 14-4 20-2V18c-6-2-14-2-20 2Z' fill='%23f6dfb0' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E"
+    />
+
+    <!-- 2. Head: fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 3. Head: stylesheet -->
+    <link rel="stylesheet" href="web/style.css" />
+  </head>
+  <body>
+    <!-- 4. Body: skip link -->
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <!-- 5. Body: header and navigation -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Main">
+        <!-- 1. Brand logo -->
+        <a class="brand" href="#home">
+          <svg viewBox="0 0 80 56" aria-hidden="true">
+            <path
+              d="M40 12C28 4 12 4 4 8v40c8-4 24-4 36 4 12-8 28-8 36-4V8c-8-4-24-4-36 4Z"
+              fill="#f6dfb0"
+              stroke="#fff"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path d="M40 12v40" stroke="#fff" stroke-width="3" />
+          </svg>
+          <span>Jambatan Tamparuli<small data-i18n="brand_sub">AR Storybook</small></span>
+        </a>
+
+        <!-- 2. Menu links -->
+        <div class="links" id="menu">
+          <a class="on" href="#home" data-i18n="nav_home">Home</a>
+          <a href="#about" data-i18n="nav_about">About the Story</a>
+          <a href="#ar" data-i18n="nav_ar">AR Experience</a>
+          <a href="#guide" data-i18n="nav_guide">User Guide</a>
+          <a href="#feedback" data-i18n="nav_feedback">Feedback</a>
+        </div>
+
+        <!-- 3. Language switch (BM / EN) -->
+        <div class="lang" role="group" aria-label="Website language">
+          <button data-site-lang="ms" aria-pressed="false">BM</button
+          ><button data-site-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <i></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 6. Body: hero (cover, title and buttons) -->
+    <div class="hero-wrap" id="home">
+      <main class="hero" id="main">
+        <!-- 1. Book cover -->
+        <div class="cover">
+          <div class="book">
+            <img
+              src="web/images/cover.jpg"
+              width="900"
+              height="1277"
+              alt="Book cover of Kisah Legenda Jambatan Tamparuli: an explorer and a Kadazandusun girl crossing a rope bridge"
+            />
+          </div>
+        </div>
+
+        <!-- 2. Title, description and buttons -->
+        <div class="copy">
+          <span class="eyebrow light" data-i18n="hero_eyebrow"
+            >Sabah folklore · Augmented Reality</span
+          >
+          <h1>Kisah Legenda<br />Jambatan Tamparuli</h1>
+          <div class="rule" aria-hidden="true"></div>
+          <p data-i18n="hero_desc">
+            Discover the legend of Tamparuli Bridge through an interactive and exciting AR
+            experience!
+          </p>
+          <div class="modes">
+            <button class="mode ar" data-mode="ar">
+              <svg
+                class="i"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="#fff"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 13V6h7M29 6h7v7M36 27v7h-7M11 34H4v-7" />
+                <text
+                  x="20"
+                  y="25"
+                  fill="#fff"
+                  stroke="none"
+                  font-size="12"
+                  font-weight="800"
+                  text-anchor="middle"
+                  font-family="Inter"
+                >
+                  AR
+                </text></svg
+              ><b data-i18n="btn_ar">Scan with AR</b
+              ><svg
+                class="c"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+            <button class="mode v3" data-mode="3d">
+              <svg class="i" viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  d="M20 4 35 12v16L20 36 5 28V12Z"
+                  fill="none"
+                  stroke="#12452f"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 20 35 12M20 20 5 12M20 20v16"
+                  stroke="#12452f"
+                  stroke-width="2.5"
+                /></svg
+              ><b data-i18n="btn_3d">Explore 3D Characters</b
+              ><svg
+                class="c"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#12452f"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <ul class="badges">
+            <li data-i18n="badge1">Ages 5–10</li>
+            <li data-i18n="badge2">12 illustrated pages</li>
+            <li data-i18n="badge3">3 languages</li>
+          </ul>
+        </div>
+      </main>
+    </div>
+
+    <!-- 7. Body: about the story -->
+    <div id="about">
+      <!-- 1. Story synopsis -->
+      <section class="block" id="synopsis">
+        <!-- 1. Synopsis heading -->
+        <div class="center-head">
+          <h2 data-i18n="nav_about">About the Story</h2>
+          <p class="jump">
+            <a href="#synopsis" data-i18n="syn_eyebrow">Story Synopsis</a
+            ><a href="#characters" data-i18n="ch_eyebrow">Characters</a>
+          </p>
+        </div>
+
+        <!-- 2. Synopsis text -->
+        <div class="wrap syn">
+          <div class="syn-head">
+            <span class="eyebrow" data-i18n="syn_eyebrow">Story Synopsis</span>
+            <h3 class="sub" data-i18n="syn_title">The legend of Tamparuli Bridge</h3>
+            <p class="lead" data-i18n="about_p1">
+              Kisah Legenda Jambatan Tamparuli is an augmented reality children's folklore storybook
+              inspired by the legend of the Tamparuli Bridge in Sabah, Borneo.
+            </p>
+          </div>
+          <article class="story">
+            <p data-i18n="syn1">
+              Kisah ini mengisahkan tentang Robinson, seorang pegawai British di Tamparuli yang
+              jatuh hati kepada Solungkoi, seorang gadis kampung yang jelita. Namun, Intang berasa
+              sangat cemburu kerana cintanya kepada Solungkoi tidak dibalas.
+            </p>
+            <p data-i18n="syn2">
+              Pada masa yang sama, pembinaan Jambatan Tamparuli sering roboh akibat arus sungai yang
+              deras. Odu, seorang bomoh kampung, memberitahu bahawa penunggu sungai meminta korban
+              seorang gadis cantik. Niat jahat Intang bermula dan dia memaksa Odu menghantar surat
+              kepada Robinson untuk memilih Solungkoi sebagai korban.
+            </p>
+            <p data-i18n="syn3">
+              Kerana takut dimarahi ketua dan kehilangan pekerjaannya, Robinson membuat keputusan
+              sedih dengan mengorbankan Solungkoi. Sebelum tenggelam ke dalam air, Solungkoi
+              bersumpah bahawa jambatan itu tidak akan berdiri kukuh selagi Robinson tidak bersatu
+              dengannya.
+            </p>
+            <p data-i18n="syn4">
+              Oleh sebab terlalu sedih dan rasa bersalah, Robinson akhirnya terjun ke dalam sungai.
+              Serta-merta, air sungai menjadi tenang dan jambatan akhirnya berjaya dibina dengan
+              kukuh. Perbuatan jahat Intang pula terbongkar lalu dia ditangkap oleh pihak polis.
+            </p>
+            <p data-i18n="syn5">
+              Kini, Jambatan Tamparuli berdiri megah dan kisah pengorbanan Solungkoi terus diingati
+              sehingga ke hari ini.
+            </p>
+            <blockquote data-i18n="syn6">
+              Semoga kisah ini dapat memberikan pengajaran kepada kita semua untuk sentiasa bersikap
+              jujur, tidak berdendam, dan menghargai nilai kasih sayang dalam kehidupan.
+            </blockquote>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Characters -->
+      <section class="block alt" id="characters">
+        <div class="wrap">
+          <div class="center-head">
+            <span class="eyebrow" data-i18n="ch_eyebrow">Characters</span>
+            <h3 class="sub" data-i18n="ch_title">Meet the people of the legend</h3>
+            <p class="lead" data-i18n="ch_lead">
+              Five characters shape the story. Each one also appears in 3D in the AR experience.
+            </p>
+          </div>
+          <ul class="chars">
+            <li class="char c-sol">
+              <figure>
+                <img
+                  src="web/images/characters/solungkoi.jpg"
+                  alt="Solungkoi, a young Kadazandusun woman in a black Sinuangga with gold trim"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="info">
+                <span class="role" data-i18n="r_sol">Main character</span>
+                <h4>Solungkoi</h4>
+                <p data-i18n="d_sol">
+                  A kind and faithful young Kadazandusun woman in traditional Sinuangga and Tapi.
+                  Her tragic sacrifice lies at the heart of the legend.
+                </p>
+              </div>
+            </li>
+            <li class="char c-rob">
+              <figure>
+                <img
+                  src="web/images/characters/robinson.jpg"
+                  alt="Robinson, a British colonial officer in a tan pith helmet and khaki uniform"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="info">
+                <span class="role" data-i18n="r_rob">Main character</span>
+                <h4>Robinson</h4>
+                <p data-i18n="d_rob">
+                  A responsible and ambitious British officer who loves Solungkoi, yet struggles to
+                  stand firm under pressure from his superiors.
+                </p>
+              </div>
+            </li>
+            <li class="char c-int">
+              <figure>
+                <img
+                  src="web/images/characters/intang.jpg"
+                  alt="Intang, a young local man in a white sleeveless shirt and purple sarong"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="info">
+                <span class="role bad" data-i18n="r_int">Antagonist</span>
+                <h4>Intang</h4>
+                <p data-i18n="d_int">
+                  A jealous and vengeful young villager. He bribes Odu so that Solungkoi is chosen
+                  as the sacrifice.
+                </p>
+              </div>
+            </li>
+            <li class="char c-odu">
+              <figure>
+                <img
+                  src="web/images/characters/odu.jpg"
+                  alt="Odu, an elderly Kadazandusun priestess with silver hair and a wooden staff"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="info">
+                <span class="role" data-i18n="r_odu">Bobolian (priestess)</span>
+                <h4>Odu</h4>
+                <p data-i18n="d_odu">
+                  The wise village priestess who relays the river spirit's demand, but lets greed
+                  sway her judgment.
+                </p>
+              </div>
+            </li>
+            <li class="char c-tom">
+              <figure>
+                <img
+                  src="web/images/characters/tombuakar.jpg"
+                  alt="Tombuakar, a hooded river spirit with a dark empty face"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="info">
+                <span class="role" data-i18n="r_tom">River spirit</span>
+                <h4>Tombuakar</h4>
+                <p data-i18n="d_tom">
+                  A mysterious and unforgiving water spirit who stops the bridge from being built
+                  until a sacrifice is offered.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8. Body: AR experience -->
+    <section class="block" id="ar">
+      <div class="wrap">
+        <!-- 1. AR heading -->
+        <div class="center-head">
+          <span class="eyebrow" data-i18n="ar_eyebrow">AR experience</span>
+          <h2 data-i18n="ar_title">How to Experience AR</h2>
+        </div>
+
+        <!-- 2. AR steps -->
+        <ol class="steps">
+          <li class="card">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <rect width="200" height="120" rx="12" fill="#d7eefa" />
+              <rect x="70" y="10" width="60" height="100" rx="10" fill="#12452f" />
+              <rect x="75" y="19" width="50" height="80" rx="4" fill="#fff8ea" />
+              <path
+                d="M86 38h28M92 47h16"
+                stroke="#d9a441"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <rect x="79" y="64" width="42" height="17" rx="6" fill="#e8831a" />
+              <text
+                x="100"
+                y="76"
+                text-anchor="middle"
+                font="700 10px Inter"
+                style="
+                  font:
+                    700 10px Inter,
+                    sans-serif;
+                "
+                fill="#fff"
+              >
+                AR
+              </text>
+              <circle cx="119" cy="82" r="9" fill="none" stroke="#5b2f12" stroke-width="3" />
+            </svg>
+            <h3 data-i18n="s1_t">Start Scanning</h3>
+            <p data-i18n="s1_p" data-i18n-rich>
+              Tap the <strong>Scan with AR</strong> button on the homepage to open the AR camera.
+            </p>
+          </li>
+          <li class="card">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <rect width="200" height="120" rx="12" fill="#d7eefa" />
+              <path
+                d="M100 76C80 66 52 66 34 72v34c18-6 46-6 66 4 20-10 48-10 66-4V72c-18-6-46-6-66 4Z"
+                fill="#fff8ea"
+                stroke="#5b2f12"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+              <path d="M100 76v34" stroke="#5b2f12" stroke-width="2" />
+              <path d="m112 99 13-16 10 11 7-6 12 10Z" fill="#1c6244" />
+              <rect x="66" y="9" width="68" height="46" rx="8" fill="#12452f" />
+              <rect x="72" y="15" width="56" height="34" rx="3" fill="#fff" />
+              <path
+                d="M80 27v-6h8M112 21h8v6M120 37v6h-8M88 43h-8v-6"
+                fill="none"
+                stroke="#e8831a"
+                stroke-width="3"
+              />
+              <path
+                d="M82 62 70 72M118 62l12 10"
+                stroke="#d9a441"
+                stroke-width="3"
+                stroke-dasharray="3 4"
+              />
+            </svg>
+            <h3 data-i18n="s2_t">Scan a Storybook Page</h3>
+            <p data-i18n="s2_p">
+              Allow camera access and point your device at any illustrated page in the storybook.
+              Make sure the entire picture is visible on your screen.
+            </p>
+          </li>
+          <li class="card">
+            <svg class="art" viewBox="0 0 200 120" aria-hidden="true">
+              <rect width="200" height="120" rx="12" fill="#d7eefa" />
+              <ellipse cx="100" cy="103" rx="46" ry="9" fill="#d9a441" opacity=".5" />
+              <circle cx="100" cy="40" r="17" fill="#f6dfb0" stroke="#5b2f12" stroke-width="3" />
+              <path d="M74 100c0-28 12-39 26-39s26 11 26 39Z" fill="#1c6244" />
+              <path
+                d="M94 40h.1M106 40h.1M94 47q6 5 12 0"
+                stroke="#5b2f12"
+                stroke-width="3"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M140 44q9 11 0 22M151 36q16 19 0 38"
+                fill="none"
+                stroke="#e8831a"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M60 46c-16 8-18 28-6 40m0 0-1-11m1 11-11-1"
+                fill="none"
+                stroke="#12452f"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h3 data-i18n="s3_t">Play and Learn!</h3>
+            <p data-i18n="s3_p">
+              Watch the characters appear in 3D while the narrator tells the story. Tap a character
+              to explore different animations, drag to rotate it, and pinch to zoom in or out. You
+              can also change the text and narration language directly inside the AR screen.
+            </p>
+          </li>
+        </ol>
+
+        <!-- 3. AR buttons -->
+        <div class="cta">
+          <button class="mode ar" data-mode="ar">
+            <svg
+              class="i"
+              viewBox="0 0 40 40"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 13V6h7M29 6h7v7M36 27v7h-7M11 34H4v-7" />
+              <text
+                x="20"
+                y="25"
+                fill="#fff"
+                stroke="none"
+                font-size="12"
+                font-weight="800"
+                text-anchor="middle"
+                font-family="Inter"
+              >
+                AR
+              </text></svg
+            ><b data-i18n="btn_ar">Scan with AR</b>
+          </button>
+          <button class="mode v3" data-mode="3d">
+            <svg class="i" viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 4 35 12v16L20 36 5 28V12Z"
+                fill="none"
+                stroke="#12452f"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <path d="M20 20 35 12M20 20 5 12M20 20v16" stroke="#12452f" stroke-width="2.5" /></svg
+            ><b data-i18n="btn_3d">Explore 3D Characters</b>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Body: user guide -->
+    <section class="block alt" id="guide">
+      <div class="wrap">
+        <!-- 1. Guide heading -->
+        <div class="center-head"><h2 data-i18n="g_title">User Guide</h2></div>
+
+        <!-- 2. Guide content -->
+        <div class="guide">
+          <div class="card">
+            <h3 data-i18n="g_before">1. Before You Start</h3>
+            <p data-i18n="g_need">Make sure you have the following:</p>
+            <ul class="needs">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="3" />
+                  <path d="m8 7 2-3h4l2 3" />
+                  <circle cx="12" cy="13.5" r="3.5" /></svg
+                ><span data-i18n="g1">A smartphone or tablet with a working camera.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 9a14 14 0 0 1 18 0M6.5 13a9 9 0 0 1 11 0M10 17a3 3 0 0 1 4 0M12 20h.01"
+                  /></svg
+                ><span data-i18n="g2">A stable internet connection.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6Z" />
+                  <path d="m8.5 12 2.5 2.5 4.5-5" /></svg
+                ><span data-i18n="g3">Camera permission enabled for the website.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg
+                ><span data-i18n="g4">Google Chrome on Android or Safari on iPhone.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"
+                  /></svg
+                ><span data-i18n="g5"
+                  >Sufficient lighting to scan the storybook pages clearly.</span
+                >
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1Zm0 0v14"
+                  /></svg
+                ><span data-i18n="g6"
+                  >A printed AR storybook to scan and enjoy the experience.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="faq_t">2. Troubleshooting &amp; FAQ</h3>
+            <details>
+              <summary><b>Q1</b><span data-i18n="q1">Why is my camera not starting?</span></summary>
+              <ul>
+                <li data-i18n="a1_1">
+                  Make sure you have allowed camera access in your browser settings.
+                </li>
+                <li data-i18n="a1_2">Refresh the website and try again.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <b>Q2</b><span data-i18n="q2">Why doesn't the 3D character appear?</span>
+              </summary>
+              <ul>
+                <li data-i18n="a2_1">Make sure the storybook page is clearly visible.</li>
+                <li data-i18n="a2_2">Check that the lighting is sufficient.</li>
+                <li data-i18n="a2_3">Try scanning the page again.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <b>Q3</b><span data-i18n="q3">Why can't I hear the narration?</span>
+              </summary>
+              <ul>
+                <li data-i18n="a3_1">Check your device's volume.</li>
+                <li data-i18n="a3_2">Make sure your device is not on silent mode.</li>
+                <li data-i18n="a3_3">Check your internet connection.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <b>Q4</b><span data-i18n="q4">Why isn't the language changing?</span>
+              </summary>
+              <ul>
+                <li data-i18n="a4_1">Select your preferred language again inside the AR screen.</li>
+                <li data-i18n="a4_2">Wait a moment for the narration and text to update.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <b>Q5</b
+                ><span data-i18n="q5">Can I use the AR experience without a printed book?</span>
+              </summary>
+              <ul>
+                <li data-i18n="a5_1" data-i18n-rich>
+                  Yes! You can use the <strong>Explore 3D Characters</strong> feature on the
+                  homepage to view the 3D characters without scanning the physical storybook.
+                </li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Body: feedback form (sends to Formspree) -->
+    <section class="block" id="feedback">
+      <div class="wrap">
+        <div class="center-head">
+          <h2 data-i18n="fb_title">Feedback</h2>
+          <p class="lead" data-i18n="fb_lead">
+            Tell us what you think about the storybook and the AR experience. Your ideas help us
+            improve.
+          </p>
+        </div>
+
+        <!-- Replace YOUR_FORM_ID with the ID from your Formspree form (https://formspree.io/f/xxxxxxxx) -->
+        <form
+          class="card fb-form"
+          id="fb-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="Feedback: Jambatan Tamparuli AR Storybook" />
+          <input type="hidden" name="language" value="en" />
+          <!-- Spam trap: real visitors never see or fill this in -->
+          <div class="sr" aria-hidden="true">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="fb-row">
+            <label>
+              <span data-i18n="fb_name">Name</span>
+              <input type="text" name="name" autocomplete="name" maxlength="80" required />
+            </label>
+            <label>
+              <span data-i18n="fb_email">Email (optional)</span>
+              <input type="email" name="email" autocomplete="email" maxlength="120" />
+            </label>
+          </div>
+
+          <fieldset class="fb-rate">
+            <legend data-i18n="fb_rate">How was your experience?</legend>
+            <div class="stars">
+            <input type="radio" id="star5" name="rating" value="5" />
+            <label for="star5" title="5">★<span class="sr">5</span></label>
+            <input type="radio" id="star4" name="rating" value="4" />
+            <label for="star4" title="4">★<span class="sr">4</span></label>
+            <input type="radio" id="star3" name="rating" value="3" />
+            <label for="star3" title="3">★<span class="sr">3</span></label>
+            <input type="radio" id="star2" name="rating" value="2" />
+            <label for="star2" title="2">★<span class="sr">2</span></label>
+            <input type="radio" id="star1" name="rating" value="1" />
+            <label for="star1" title="1">★<span class="sr">1</span></label>
+            </div>
+          </fieldset>
+
+          <label>
+            <span data-i18n="fb_msg">Your feedback</span>
+            <textarea name="message" rows="5" maxlength="1500" required></textarea>
+          </label>
+
+          <button class="mode ar" type="submit" data-i18n="fb_send">Send feedback</button>
+          <p id="fb-status" class="fb-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11. Body: footer -->
+    <footer>
+      <div class="wrap">
+        <div>
+          <h3>Kisah Legenda Jambatan Tamparuli</h3>
+          <p data-i18n="foot_p">
+            An augmented reality folklore storybook for children, rooted in Borneo heritage.
+          </p>
+        </div>
+        <div>
+          <h3>Universiti Malaysia Sabah</h3>
+          <p>
+            Faculty of Computing and Informatics<br /><span data-i18n="foot_g"
+              >Studio 6 · Augmented Reality project</span
+            >
+          </p>
+        </div>
+      </div>
+      <p class="copy-r">© 2026 Studio 6 · UMS</p>
+    </footer>
+
+    <!-- 12. Body: message when JavaScript is off -->
+    <noscript
+      ><p style="padding: 20px; text-align: center">
+        Please turn on JavaScript to use the AR storybook.
+      </p></noscript
+    >
+
+    <!-- 13. Body: website script -->
+    <script src="web/app.js"></script>
+  </body>
+</html>

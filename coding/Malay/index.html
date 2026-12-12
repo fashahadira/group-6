@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- 1. Head: page settings -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kisah Legenda Jambatan Tamparuli - AR</title>
+
+    <!-- 2. Head: MindAR library -->
+    <script src="../../libs/mindar/mindar-image-three.prod.js"></script>
+
+    <!-- 3. Head: auto-hide controls and main code -->
+    <script src="../autohide.js"></script>
+    <script src="mainMalay.js" type="module"></script>
+
+    <!-- 4. Head: page styles -->
+    <style>
+      /* 1. Page base */
+      html,
+      body {
+        position: relative;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        touch-action: none;
+        font-family: system-ui, sans-serif;
+      }
+      #ar-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      /* 2. Top bar and buttons */
+      #topbar {
+        position: absolute;
+        z-index: 20;
+        top: max(10px, env(safe-area-inset-top));
+        left: 10px;
+        right: 10px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      #topbar .spacer {
+        flex: 1;
+      }
+      .round,
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 46px;
+        border: 0;
+        border-radius: 23px;
+        cursor: pointer;
+        background: rgba(20, 20, 20, 0.62);
+        color: #fff;
+        font:
+          700 14px/1 system-ui,
+          sans-serif;
+        text-decoration: none;
+        backdrop-filter: blur(6px);
+      }
+      .round {
+        width: 46px;
+      }
+      .pill {
+        padding: 0 14px;
+      }
+      .round:focus-visible,
+      .pill:focus-visible,
+      #lang-menu button:focus-visible {
+        outline: 3px solid #f6b92b;
+        outline-offset: 2px;
+      }
+      .round svg,
+      .pill svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* 3. Mute button states */
+      #mute-btn .off {
+        display: none;
+      }
+      #mute-btn.muted .on {
+        display: none;
+      }
+      #mute-btn.muted .off {
+        display: block;
+      }
+      #mute-btn.muted {
+        background: #c0392b;
+      }
+
+      /* 4. Language menu */
+      .langwrap {
+        position: relative;
+      }
+      #lang-menu {
+        position: absolute;
+        right: 0;
+        top: 54px;
+        min-width: 170px;
+        padding: 6px;
+        border-radius: 16px;
+        background: rgba(255, 250, 238, 0.97);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+      #lang-menu[hidden] {
+        display: none;
+      }
+      #lang-menu button {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 12px;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+        font:
+          600 15px system-ui,
+          sans-serif;
+        color: #4a2a12;
+      }
+      #lang-menu button.on {
+        background: #f6b92b;
+      }
+
+      /* 5. Text at top and bottom of the screen */
+      #clip-name,
+      #hint {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        padding: 8px 14px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        font-size: 14px;
+        pointer-events: none;
+        text-align: center;
+        max-width: 90vw;
+      }
+      #clip-name {
+        top: calc(max(10px, env(safe-area-inset-top)) + 60px);
+      }
+      #hint {
+        bottom: max(20px, env(safe-area-inset-bottom));
+        white-space: nowrap;
+      }
+
+      /* 6. Start screen */
+      #start {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        background: #12452f;
+      }
+      #start[hidden] {
+        display: none;
+      }
+      #go {
+        font-size: 20px;
+        padding: 14px 28px;
+        border: 0;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 5. Body: AR camera container -->
+    <div id="ar-container"></div>
+
+    <!-- 6. Body: top bar (home, language, replay, mute) -->
+    <div id="topbar" class="ui">
+      <!-- 1. Home button -->
+      <a id="home-btn" class="round" href="../../index.html" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" /></svg>
+      </a>
+      <div class="spacer"></div>
+
+      <!-- 2. Language button and menu -->
+      <div class="langwrap">
+        <button
+          id="lang-btn"
+          class="pill"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Change language"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+          </svg>
+          <span id="lang-label">EN</span>
+        </button>
+        <div id="lang-menu" hidden>
+          <button data-lang="ms">Bahasa Melayu</button>
+          <button data-lang="en">English</button>
+          <button data-lang="kdz">Kadazandusun</button>
+        </div>
+      </div>
+
+      <!-- 3. Replay button -->
+      <button id="replay-btn" class="round" aria-label="Replay sound">
+        <svg viewBox="0 0 24 24">
+          <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3 4v5h5" />
+          <path d="M10 9v6l5-3Z" />
+        </svg>
+      </button>
+
+      <!-- 4. Mute button -->
+      <button id="mute-btn" class="round" aria-label="Mute sound">
+        <svg class="on" viewBox="0 0 24 24">
+          <path d="M4 9v6h4l5 4V5L8 9H4ZM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+        </svg>
+        <svg class="off" viewBox="0 0 24 24">
+          <path d="M4 9v6h4l5 4V5L8 9H4ZM17 9l5 6M22 9l-5 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 7. Body: text shown on screen -->
+    <div id="clip-name"></div>
+    <div id="hint"></div>
+
+    <!-- 8. Body: start screen -->
+    <div id="start"><button id="go"></button></div>
+  </body>
+</html>
