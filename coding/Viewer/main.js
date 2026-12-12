@@ -12,7 +12,7 @@ const DRACO_PATH = "../../libs/three.js-r132/examples/js/libs/draco/gltf/";
 const NARRATOR_VOLUME = 1.0;
 const BACKGROUND_VOLUME = 0.3;
 const SFX_VOLUME = 0.3;
-const SFX2_VOLUME = 0.1;
+const SFX2_VOLUME = 0.3;
 const DEFAULT_LANG = "en";
 const START_PAGE = 1;
 
@@ -318,8 +318,8 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   if (!found) return;
   tapState.stopActions.forEach((a) => a.fadeOut(FADE_TIME));
   tapState.tapActions.forEach((a) => a.reset().fadeIn(FADE_TIME).play());
-  sfx.volume = Math.min(tapState.sfxVolume ?? SFX_VOLUME, 1);
-  sfx2.volume = Math.min(tapState.sfx2Volume ?? SFX2_VOLUME, 1);
+  sfx.volume = Math.min(tapState.sfxVolume ?? SFX_VOLUME, 0.3);
+  sfx2.volume = Math.min(tapState.sfx2Volume ?? SFX2_VOLUME, 0.3);
   if (tapState.sfx) {
     sfx.src = encodeURI(tapState.sfx);
     sfx.currentTime = 0;
