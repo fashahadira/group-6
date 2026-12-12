@@ -12,7 +12,7 @@ const DRACO_PATH = "../../libs/three.js-r132/examples/js/libs/draco/gltf/";
 const NARRATOR_VOLUME = 1.0;
 const BACKGROUND_VOLUME = 0.3;
 const SFX_VOLUME = 0.3;
-const SFX2_VOLUME = 0.2;
+const SFX2_VOLUME = 0.1;
 const DEFAULT_LANG = "en";
 const START_PAGE = 1;
 
