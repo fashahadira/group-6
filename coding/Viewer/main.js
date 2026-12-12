@@ -12,7 +12,7 @@ const DRACO_PATH = "../../libs/three.js-r132/examples/js/libs/draco/gltf/";
 const NARRATOR_VOLUME = 1.0;
 const BACKGROUND_VOLUME = 0.3;
 const SFX_VOLUME = 0.3;
-const SFX2_VOLUME = 0.3;
+const SFX2_VOLUME = 0.1;
 const DEFAULT_LANG = "en";
 const START_PAGE = 1;
 
@@ -193,43 +193,8 @@ const narrator = new Audio();
 const background = new Audio();
 const sfx2 = new Audio();
 const sfx = new Audio();
+background.volume = BACKGROUND_VOLUME;
 let soundOn = true;
-
-// 8a. Volume that also works on iPhone.
-// iPhone ignores audio.volume, so every sound goes through a Web Audio "gain" (volume knob) instead.
-// The AR pages already work this way. If Web Audio is missing, it falls back to audio.volume.
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-const audioCtx = AudioCtx ? new AudioCtx() : null;
-const gainOf = new Map();
-[narrator, background, sfx, sfx2].forEach((el) => {
-  if (!audioCtx) return;
-  try {
-    const gain = audioCtx.createGain();
-    audioCtx.createMediaElementSource(el).connect(gain);
-    gain.connect(audioCtx.destination);
-    gainOf.set(el, gain);
-  } catch (err) {
-    console.warn("Web Audio volume not available:", err);
-  }
-});
-const wantedVolume = new Map();
-const applyVolume = (el) => {
-  const v = soundOn ? wantedVolume.get(el) ?? 1 : 0;   // mute = volume 0
-  if (gainOf.has(el)) gainOf.get(el).gain.value = v;
-  else el.volume = Math.min(v, 1);
-};
-const setVolume = (el, v) => {
-  wantedVolume.set(el, v);
-  applyVolume(el);
-};
-// browsers start Web Audio "suspended" until the visitor touches the page
-const wakeAudio = () => {
-  if (audioCtx && audioCtx.state !== "running") audioCtx.resume().catch(() => {});
-};
-["pointerdown", "touchend", "click", "keydown"].forEach((t) =>
-  window.addEventListener(t, wakeAudio, { capture: true, passive: true })
-);
-setVolume(background, BACKGROUND_VOLUME);
 let current = null;
 let statusKey = "loading";
 
@@ -240,7 +205,7 @@ const playSounds = () => {
   background.pause();
   if (p.narrator[lang]) {
     narrator.src = encodeURI(p.narrator[lang]);
-    setVolume(narrator, NARRATOR_VOLUME);
+    narrator.volume = NARRATOR_VOLUME;
     narrator.play().catch(() => {});
   }
   if (p.audio) {
@@ -252,7 +217,6 @@ const playSounds = () => {
 // 10. Mute: apply mute
 const applyMute = () => {
   narrator.muted = background.muted = sfx.muted = sfx2.muted = !soundOn;
-  [narrator, background, sfx, sfx2].forEach(applyVolume);
 
   // 1. Mute button
   $("#mute-btn").classList.toggle("muted", !soundOn);
@@ -354,8 +318,8 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   if (!found) return;
   tapState.stopActions.forEach((a) => a.fadeOut(FADE_TIME));
   tapState.tapActions.forEach((a) => a.reset().fadeIn(FADE_TIME).play());
-  setVolume(sfx, tapState.sfxVolume ?? SFX_VOLUME);
-  setVolume(sfx2, tapState.sfx2Volume ?? SFX2_VOLUME);
+  sfx.volume = Math.min(tapState.sfxVolume ?? SFX_VOLUME, 1);
+  sfx2.volume = Math.min(tapState.sfx2Volume ?? SFX2_VOLUME, 1);
   if (tapState.sfx) {
     sfx.src = encodeURI(tapState.sfx);
     sfx.currentTime = 0;
@@ -760,7 +724,6 @@ const init = () => {
   };
 
   $("#go").onclick = () => {
-    wakeAudio();
     narrator.src = SILENT;
     narrator.play().catch(() => {});
     startCamera();
