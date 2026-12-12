@@ -28,7 +28,7 @@ const DEBUG_TAP = false;
 const NARRATOR_VOLUME = 1.0;
 const BACKGROUND_VOLUME = 0.3;
 const SFX_VOLUME = 0.3;
-const SFX2_VOLUME = 0.3; 
+const SFX2_VOLUME = 0.3;
 const BACKGROUND_LOOP = false;
 
 // 6. Screen text in 3 languages
@@ -1018,6 +1018,22 @@ const releaseModel = (state) => {
   state.status = "new";
 };
 
+// 49A. After the first model is ready, quietly download the other pages' models one by one,
+// so they appear faster when scanned. This only fills the browser cache (no extra memory used).
+let warmStarted = false;
+const warmCache = async () => {
+  if (warmStarted || navigator.connection?.saveData) return;   // respect "Data Saver"
+  warmStarted = true;
+  for (const p of PAGES) {
+    if (!p.model) continue;
+    try {
+      await fetch(encodeURI(p.model));
+    } catch (err) {
+      return; // network problem: stop quietly
+    }
+  }
+};
+
 // 50. Prepare (load) the model of a page
 const prepareModel = async (page) => {
   const state = states.get(page);
@@ -1044,6 +1060,7 @@ const prepareModel = async (page) => {
       showText(pageLabel(page));
       playPageAudio(page);
     }
+    warmCache();
   } catch (error) {
     console.warn(`Page ${page}: no model (${config.model})`, error);
     state.status = "error";
