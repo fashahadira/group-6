@@ -28,7 +28,7 @@ const DEBUG_TAP = false;
 const NARRATOR_VOLUME = 1.0;
 const BACKGROUND_VOLUME = 0.3;
 const SFX_VOLUME = 0.3;
-const SFX2_VOLUME = 0.2;
+const SFX2_VOLUME = 0.3;
 const BACKGROUND_LOOP = false;
 
 // 6. Screen text in 3 languages
