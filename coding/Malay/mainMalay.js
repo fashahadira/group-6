@@ -5,6 +5,9 @@ import { DRACOLoader } from "../../libs/three.js-r132/examples/jsm/loaders/DRACO
 
 // 2. Shortcuts (THREE and $ selector)
 const THREE = window.MINDAR.IMAGE.THREE;
+
+// Keep downloaded .glb files in memory, so a page never downloads twice.
+T.Cache.enabled = true;
 const $ = (sel) => document.querySelector(sel);
 
 // 3. Settings: file paths and default language
@@ -641,6 +644,18 @@ const setupButtons = () => {
 const gltfLoader = new GLTFLoader();
 gltfLoader.setDRACOLoader(new DRACOLoader().setDecoderPath(DRACO_PATH));
 
+// 38b. Preload: download .glb files into the cache before they are needed.
+// Only the file is downloaded (cheap). Missing files are ignored.
+const fetchBytes = (file) =>
+  new Promise((resolve) => {
+    new T.FileLoader()
+      .setResponseType("arraybuffer")
+      .load(encodeURI(file), resolve, undefined, resolve);
+  });
+const fetchBytesInOrder = async (pages) => {
+  for (const p of pages) await fetchBytes(p.model);   // one at a time, so tracking is not starved
+};
+
 // 39. Model: measure size and parts
 const measureModel = (root, clips) => {
   const mixer = new T.AnimationMixer(root);
@@ -911,6 +926,26 @@ const playTap = (state, tap) => {
 // 46. Page states
 const states = new Map();
 let currentPage = null;
+let lastPage = null;          // last page the camera has seen (kept when the picture is lost)
+const KEEP_MODELS = 2;        // models kept ready in memory: the page you read + the next one
+
+// Keep only the page being read and the next page(s) in memory; free the rest.
+const trimModels = () => {
+  const focus = currentPage || lastPage || 1;
+  states.forEach((s, p) => {
+    if (p < focus || p >= focus + KEEP_MODELS) releaseModel(s);
+  });
+};
+
+// Build the NEXT page in the background while the reader is on this one.
+const warmNext = (page) => {
+  const next = page + 1;
+  if (next > PAGE_COUNT) return;
+  setTimeout(() => {
+    const s = states.get(next);
+    if (s && s.status === "new") prepareModel(next);
+  }, 800);
+};
 
 // 47. Create the anchor of one page
 const createPage = (mindarThree, targetIndex) => {
@@ -946,13 +981,13 @@ const createPage = (mindarThree, targetIndex) => {
 
   anchor.onTargetFound = () => {
     currentPage = page;
-    states.forEach((s, p) => {
-      if (p !== page) releaseModel(s);
-    });
+    lastPage = page;
+    trimModels();
 
     if (state.status === "ready") {
       showText(pageLabel(page));
       playPageAudio(page);
+      warmNext(page);
     } else if (state.status === "error") {
       showText(`${TEXT.page} ${page} ${TEXT.noModel}`);
       playPageAudio(page);
@@ -1031,11 +1066,8 @@ const prepareModel = async (page) => {
   state.status = "loading";
   try {
     const model = await loadModel(config);
-    if (currentPage !== page) {
-      disposeScene(model.scene);
-      state.status = "new";
-      return;
-    }
+    // Keep the model even if the picture was lost while loading:
+    // it stays hidden until the picture is found again.
     state.anchor.group.add(model.scene);
     state.model = model;
     setupAnimations(state, config, model);
@@ -1043,6 +1075,7 @@ const prepareModel = async (page) => {
     if (currentPage === page) {
       showText(pageLabel(page));
       playPageAudio(page);
+      warmNext(page);
     }
   } catch (error) {
     console.warn(`Page ${page}: no model (${config.model})`, error);
@@ -1210,7 +1243,7 @@ const startRenderingLoop = (renderer, scene, camera) => {
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const delta = clock.getDelta();
-    states.forEach((s) => s.mixer && s.mixer.update(delta));
+    states.forEach((s) => s.mixer && s.anchor.group.visible && s.mixer.update(delta));
     renderer.render(scene, camera);
   });
 };
@@ -1243,10 +1276,17 @@ const start = async () => {
 
   await mindarThree.start();
   startRenderingLoop(renderer, scene, camera);
+
+  // Warm up while the reader is still looking for the first picture:
+  // build page 1 now, then download the other pages' files one by one.
+  prepareModel(1).then(() => fetchBytesInOrder(PAGES));
 };
 
 // 54. Start when the page is loaded (Start button)
 document.addEventListener("DOMContentLoaded", () => {
+  // The Start screen is waiting for a tap: use this time to get ready.
+  gltfLoader.dracoLoader.preload();
+  fetchBytes(PAGES[0].model);
   setupButtons();
   applyLanguageText();
   $("#go").onclick = () => {

@@ -4,6 +4,9 @@ import { GLTFLoader } from "../../libs/three.js-r132/examples/jsm/loaders/GLTFLo
 import { DRACOLoader } from "../../libs/three.js-r132/examples/jsm/loaders/DRACOLoader.js";
 import { OrbitControls } from "../../libs/three.js-r132/examples/jsm/controls/OrbitControls.js";
 
+// Keep downloaded .glb files in memory, so a page never downloads twice.
+THREE.Cache.enabled = true;
+
 // 2. Shortcut ($ selector)
 const $ = (sel) => document.querySelector(sel);
 
@@ -345,6 +348,22 @@ addEventListener("resize", resize);
 // 19. Draco model loader and model state
 const loader = new GLTFLoader();
 loader.setDRACOLoader(new DRACOLoader().setDecoderPath(DRACO_PATH));
+
+// Preload: download .glb files into the cache before they are needed (missing files are ignored).
+const fetchBytes = (file) =>
+  new Promise((resolve) => {
+    new THREE.FileLoader()
+      .setResponseType("arraybuffer")
+      .load(encodeURI(file), resolve, undefined, resolve);
+  });
+let preloading = false;
+const preloadOtherPages = async () => {
+  if (preloading) return;
+  preloading = true;
+  // start from the page after the one on screen, so the likely next tap is ready first
+  const order = PAGES.map((p, i) => PAGES[(current + i) % PAGES.length]);
+  for (const p of order) await fetchBytes(p.model);
+};
 let holder = null,
   mixer = null,
   token = 0,
@@ -612,6 +631,7 @@ const showPage = (n) => {
       statusKey = "ready";
       renderStatus();
       playSounds();
+      preloadOtherPages();
     },
     undefined,
     () => {
@@ -732,7 +752,11 @@ const init = () => {
     showPage(START_PAGE);
   };
 
-  // 3. First text and size
+  // 3. The Start screen waits for a tap: get the decoder and page 1 ready meanwhile
+  loader.dracoLoader.preload();
+  fetchBytes(PAGES[START_PAGE - 1].model);
+
+  // 4. First text and size
   applyText();
   resize();
 
