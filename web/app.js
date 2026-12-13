@@ -196,7 +196,7 @@
       nav_ar: "Pengalaman AR",
       hero_desc:
         "Terokai kisah legenda Jambatan Tamparuli melalui pengalaman AR yang interaktif dan menarik!",
-      badge1: "Umur 5–10 tahun",
+      badge1: "Umur 6–12 tahun",
       badge2: "12 halaman bergambar",
       badge3: "3 bahasa",
       about_eyebrow: "Tentang buku",
