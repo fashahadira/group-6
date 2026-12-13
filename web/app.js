@@ -86,7 +86,7 @@
       nav_ar: "AR Experience",
       hero_desc:
         "Discover the legend of Tamparuli Bridge through an interactive and exciting AR experience!",
-      badge1: "Ages 5–10",
+      badge1: "Ages 6-12",
       badge2: "12 illustrated pages",
       badge3: "3 languages",
       about_eyebrow: "About the book",
