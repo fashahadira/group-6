@@ -4,6 +4,9 @@ import { GLTFLoader } from "../../libs/three.js-r132/examples/jsm/loaders/GLTFLo
 import { DRACOLoader } from "../../libs/three.js-r132/examples/jsm/loaders/DRACOLoader.js";
 import { OrbitControls } from "../../libs/three.js-r132/examples/jsm/controls/OrbitControls.js";
 
+// Reuse downloaded model files during this page session.
+THREE.Cache.enabled = true;
+
 // 2. Shortcut ($ selector)
 const $ = (sel) => document.querySelector(sel);
 
@@ -530,8 +533,9 @@ const showPage = (n) => {
       const size = box.getSize(new THREE.Vector3()),
         center = box.getCenter(new THREE.Vector3());
       const k = 2.6 / Math.max(size.x, size.y, size.z, 0.001);
+      // Keep culling disabled for animated/skinned character meshes so moving limbs are not clipped.
       gltf.scene.traverse((o) => {
-        o.frustumCulled = false;
+        if (o.isSkinnedMesh) o.frustumCulled = false;
       });
       gltf.scene.position.sub(center);
       holder = new THREE.Group();
@@ -567,8 +571,10 @@ const showPage = (n) => {
             a.keepGoing = forever;
             return a;
           });
-        const heads = findHeads(gltf.scene);
-        const bodies = findBodies(gltf.scene, heads);
+        const needsHeads = !!p.tap.head;
+        const needsBodies = !!p.tap.body;
+        const heads = needsHeads ? findHeads(gltf.scene) : [];
+        const bodies = needsBodies ? findBodies(gltf.scene, heads) : [];
         console.log("heads you can tap:", heads.length, "| bodies you can tap:", bodies.length);
         const clipNodes = new Set();
         (p.tap.play || [])

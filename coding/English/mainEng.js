@@ -5,6 +5,9 @@ import { DRACOLoader } from "../../libs/three.js-r132/examples/jsm/loaders/DRACO
 
 // 2. Shortcuts (THREE and $ selector)
 const THREE = window.MINDAR.IMAGE.THREE;
+
+// Cache fetched GLB files for reuse during this page session.
+T.Cache.enabled = true;
 const $ = (sel) => document.querySelector(sel);
 
 // 3. Settings: file paths and default language
@@ -749,8 +752,9 @@ const loadModel = (page) => {
       (gltf) => {
         const { box, parts } = measureModel(gltf.scene, gltf.animations);
         const center = box.getCenter(new T.Vector3());
+        // Keep culling disabled for animated/skinned character meshes so moving limbs are not clipped.
         gltf.scene.traverse((o) => {
-          o.frustumCulled = false;
+          if (o.isSkinnedMesh) o.frustumCulled = false;
         });
         gltf.scene.position.sub(center);
         parts.forEach((p) => {
@@ -774,8 +778,10 @@ const loadModel = (page) => {
           "\n  animation clips:",
           gltf.animations.map((c) => c.name),
         );
-        const heads = findHeads(gltf.scene);
-        const bodies = findBodies(gltf.scene, heads);
+        const needsHeads = config.taps.some((tap) => tap.head);
+        const needsBodies = config.taps.some((tap) => tap.body);
+        const heads = needsHeads ? findHeads(gltf.scene) : [];
+        const bodies = needsBodies ? findBodies(gltf.scene, heads) : [];
         console.log("heads you can tap:", heads.length, "| bodies you can tap:", bodies.length);
         resolve({ scene: holder, animations: gltf.animations, parts, heads, bodies });
       },
@@ -913,40 +919,55 @@ const playTap = (state, tap) => {
 const states = new Map();
 let currentPage = null;
 
+// Load ambience only for a page the user actually scans.
+const loadPageBackgroundAudio = (state, page, config) => {
+  if (!config.audio || state.audio || state.audioLoading || state.audioFailed) return;
+
+  state.audioLoading = true;
+  const audio = new THREE.Audio(listener);
+  state.anchor.group.add(audio);
+
+  new THREE.AudioLoader().load(
+    encodeURI(config.audio),
+    (buffer) => {
+      state.audioLoading = false;
+      audio.setBuffer(buffer);
+      audio.setLoop(BACKGROUND_LOOP);
+      audio.setVolume(BACKGROUND_VOLUME);
+      state.audio = audio;
+
+      if (currentPage === page && (state.status === "ready" || state.status === "error")) {
+        startOrResumeBackground(state);
+      }
+    },
+    undefined,
+    () => {
+      state.audioLoading = false;
+      state.audioFailed = true;
+      console.warn(`Page ${page}: background sound not found: ${config.audio}`);
+    },
+  );
+};
+
 // 47. Create the anchor of one page
 const createPage = (mindarThree, targetIndex) => {
   const page = targetIndex + 1;
   const config = PAGES[targetIndex];
   const anchor = mindarThree.addAnchor(targetIndex);
-  const state = { anchor, status: "new", zoom: 1, audio: null, audioPaused: false };
+  const state = {
+    anchor,
+    status: "new",
+    zoom: 1,
+    audio: null,
+    audioPaused: false,
+    audioLoading: false,
+    audioFailed: false,
+  };
   states.set(page, state);
-
-  if (config.audio) {
-    const audio = new THREE.Audio(listener);
-    anchor.group.add(audio);
-
-    new THREE.AudioLoader().load(
-      encodeURI(config.audio),
-      (buffer) => {
-        audio.setBuffer(buffer);
-        audio.setLoop(BACKGROUND_LOOP);
-        audio.setVolume(BACKGROUND_VOLUME);
-
-        state.audio = audio;
-
-        if (currentPage === page && (state.status === "ready" || state.status === "error")) {
-          startOrResumeBackground(state);
-        }
-      },
-      undefined,
-      () => {
-        console.warn(`Page ${page}: background sound not found: ${config.audio}`);
-      },
-    );
-  }
 
   anchor.onTargetFound = () => {
     currentPage = page;
+    loadPageBackgroundAudio(state, page, config);
     states.forEach((s, p) => {
       if (p !== page) releaseModel(s);
     });
