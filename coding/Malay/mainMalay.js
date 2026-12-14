@@ -235,8 +235,20 @@ const PAGE9_NARRATOR = {
 };
 const PAGE9_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE9_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE9_IDLE = null;
-const PAGE9_TAPS = [];
+const PAGE9_IDLE = ["idle9", "lightning", "rain"];
+const PAGE9_TAP_HINT = {
+  ms: "Ketik Solungkoi untuk lihat animasi",
+  en: "Tap Solungkoi to see the animation",
+  kdz: "Tap Solungkoi to see the animation",
+};
+const PAGE9_TAPS = [{
+  body: true,
+  play: ["shake9", "lightning", "rain"],
+  keep: ["lightning", "rain"],
+  stop: ["idle9"],
+  loop: false,
+  sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
+}];
 
 // 16. Page 10 (target index 9)
 const PAGE10_MODEL = "../../assets/models/page10/page10.glb";
@@ -395,6 +407,7 @@ const PAGES = [
     position: PAGE9_POSITION,
     idle: PAGE9_IDLE,
     taps: PAGE9_TAPS,
+    tapHint: PAGE9_TAP_HINT,
   },
   {
     model: PAGE10_MODEL,

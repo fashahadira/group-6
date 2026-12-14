@@ -102,7 +102,23 @@ const PAGES = [
   // 8. Page 8
   page(8),
   // 9. Page 9
-  page(9),
+  page(9, {
+    model: "../../assets/models/page9/page9.glb",
+    clips: ["idle9"],
+    tap: { 
+      body: true, 
+      play: ["shake9", "rain", "lightning"],
+      keep: ["rain", "lightning"], 
+      stop: ["idle9"],
+      sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
+    },
+    tapHint: {
+      ms: "Ketik Robinson untuk lihat animasi",
+      en: "Tap Robinson to see the animation",
+      kdz: "Tap Robinson to see the animation",
+    },
+    audio: null,
+  }),
   // 10. Page 10
   page(10, {
     model: "../../assets/models/page10/page10.glb",
