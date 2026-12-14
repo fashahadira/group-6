@@ -294,8 +294,20 @@ const PAGE12_NARRATOR = {
 };
 const PAGE12_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE12_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE12_IDLE = null;
-const PAGE12_TAPS = [];
+const PAGE12_IDLE = ["intgAction", "plsAction", "m1p12", "m3p12", "idle"];
+const PAGE12_TAP_HINT = {
+  ms: "Ketik polis untuk lihat animasi",
+  en: "Tap Police to see the animation",
+  kdz: "Tap Police to see the animation",
+};
+const PAGE12_TAPS = [
+  {
+    body: true,
+    play: ["talk"],
+    stop: ["idle"],
+    loop: false
+  }
+];
 
 // 19. List of all pages in order
 const PAGES = [
@@ -412,6 +424,7 @@ const PAGES = [
     position: PAGE12_POSITION,
     idle: PAGE12_IDLE,
     taps: PAGE12_TAPS,
+    tapHint: PAGE12_TAP_HINT,
   },
 ];
 

@@ -135,7 +135,17 @@ const PAGES = [
     audio: "../../assets/sounds/sfx/peaceful.mp3",
   }),
   // 12. Page 12
-  page(12),
+  page(12, {
+    model: "../../assets/models/page12/page12.glb",
+    clips: ["intgAction", "plsAction", "m1p12", "m3p12", "idle"],
+    tap: { body: true, play: ["talk"], stop: ["idle"] },
+    tapHint: {
+      ms: "Ketik polis untuk lihat animasi",
+      en: "Tap Police to see the animation",
+      kdz: "Tap Police to see the animation",
+    },
+    audio: null,
+  }),
 ];
 
 // 6. Screen text in 3 languages
