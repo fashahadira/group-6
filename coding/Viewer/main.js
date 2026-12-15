@@ -232,7 +232,7 @@ const PAGES = [
       en: "Tap Police to see the animation",
       kdz: "Tap Police to see the animation",
     },
-    audio: null,
+    audio: "../../assets/sounds/sfx/sabah.mp3",
   }),
 ];
 

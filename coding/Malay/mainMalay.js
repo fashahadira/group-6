@@ -365,7 +365,7 @@ const PAGE11_TAPS = [
 
 // 18. Page 12 (target index 11)
 const PAGE12_MODEL = "../../assets/models/page12/page12.glb";
-const PAGE12_AUDIO = null;
+const PAGE12_AUDIO = "../../assets/sounds/sfx/sabah.mp3";
 const PAGE12_NARRATOR = {
   ms: "../../assets/sounds/malay/page 12.mp3",
   en: "../../assets/sounds/english/page 12.mp3",
