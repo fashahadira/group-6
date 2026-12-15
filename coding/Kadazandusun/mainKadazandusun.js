@@ -118,7 +118,12 @@ const PAGE2_TAP_HINT = {
   kdz: "Tap any character to see the animation",
 };
 const PAGE2_TAPS = [
-  { body: true, play: ["rHappyWalk", "sWalk"], stop: ["rIdle2", "sIdle"], loop: false },
+  { 
+    body: true, 
+    play: ["rHappyWalk", "sWalk"], 
+    keep: ["rHappyWalk", "sWalk"],
+    stop: ["rIdle2", "sIdle"], 
+    loop: false },
 ];
 
 // 9. Page 3 (target index 2)
@@ -131,7 +136,7 @@ const PAGE3_NARRATOR = {
 };
 const PAGE3_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE3_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE3_IDLE = ["iIdle", "rWalking"];
+const PAGE3_IDLE = ["Jealous", "rWalking"];
 const PAGE3_TAP_HINT = {
   ms: "Ketik Intang untuk lihat animasi",
   en: "Tap Intang to see the animation",
@@ -140,8 +145,8 @@ const PAGE3_TAP_HINT = {
 const PAGE3_TAPS = [
   {
     body: true,
-    play: ["iLooking"],
-    stop: ["iIdle"],
+    play: ["Peek"],
+    stop: ["Jealous"],
     loop: false,
     sfx: "../../assets/sounds/sfx/rustling_bushes.mp3",
   },
@@ -167,7 +172,7 @@ const PAGE4_TAPS = [
   {
     body: true,
     play: ["focus", "rain", "lightning"],
-    keep: ["rain", "lightning"],
+    keep: ["focus","rain", "lightning"],
     stop: ["idleR4"],
     loop: false,
   },
@@ -183,12 +188,26 @@ const PAGE5_NARRATOR = {
 };
 const PAGE5_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE5_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE5_IDLE = null;
-const PAGE5_TAPS = [];
+const PAGE5_IDLE = ["iP5", "Rp5", "Odu_Idle"];
+const PAGE5_TAP_HINT = {
+  ms: "Ketik Odu untuk lihat animasi",
+  en: "Tap Odu to see the animation",
+  kdz: "Tap Odu to see the animation",
+};
+const PAGE5_TAPS = [
+  {
+    body: true,
+    play: ["Scene", "Odu_Raise Hand"],
+    keep: ["Scene", "Odu_Raise Hand"],
+    stop: ["Odu_Idle"],
+    loop: false,
+    sfx: "../../assets/sounds/sfx/whisper.mp3",
+  },
+];;
 
 // 12. Page 6 (target index 5)
 const PAGE6_MODEL = "../../assets/models/page6/page6.glb";
-const PAGE6_AUDIO = null;
+const PAGE6_AUDIO = "../../assets/sounds/sfx/cricket.mp3";
 const PAGE6_NARRATOR = {
   ms: "../../assets/sounds/malay/page 6.mp3",
   en: "../../assets/sounds/english/page 6.mp3",
@@ -196,8 +215,21 @@ const PAGE6_NARRATOR = {
 };
 const PAGE6_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE6_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE6_IDLE = null;
-const PAGE6_TAPS = [];
+const PAGE6_IDLE = ["Idle", "IdleO"];
+const PAGE6_TAP_HINT = {
+  ms: "Ketik mana-mana watak untuk lihat animasi",
+  en: "Tap any character to see the animation",
+  kdz: "Tap any character to see the animation",
+};
+const PAGE6_TAPS = [
+  {
+    body: true,
+    play: ["Give", "Accept"],
+    keep: ["Give", "Accept"],
+    stop: ["Idle", "IdleO"],
+    loop: false,
+  }
+];
 
 // 13. Page 7 (target index 6)
 const PAGE7_MODEL = "../../assets/models/page7/page7.glb";
@@ -209,12 +241,25 @@ const PAGE7_NARRATOR = {
 };
 const PAGE7_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE7_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE7_IDLE = null;
-const PAGE7_TAPS = [];
+const PAGE7_IDLE = ["rP7"];
+const PAGE7_TAP_HINT = {
+  ms: "Ketik Robinson untuk lihat animasi",
+  en: "Tap Robinson to see the animation",
+  kdz: "Tap Robinson to see the animation",
+};
+const PAGE7_TAPS = [
+  {
+    body: true,
+    play: ["rStress5"],
+    stop: ["rP7"],
+    loop: false,
+    sfx: "../../assets/sounds/sfx/sigh.mp3",
+  }
+];
 
 // 14. Page 8 (target index 7)
 const PAGE8_MODEL = "../../assets/models/page8/page8.glb";
-const PAGE8_AUDIO = null;
+const PAGE8_AUDIO = "../../assets/sounds/sfx/relaxing_river.mp3";
 const PAGE8_NARRATOR = {
   ms: "../../assets/sounds/malay/page 8.mp3",
   en: "../../assets/sounds/english/page 8.mp3",
@@ -222,8 +267,22 @@ const PAGE8_NARRATOR = {
 };
 const PAGE8_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE8_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE8_IDLE = null;
-const PAGE8_TAPS = [];
+const PAGE8_IDLE = ["idle8", "idleR8"];
+const PAGE8_TAP_HINT = {
+  ms: "Ketik mana-mana watak untuk lihat animasi",
+  en: "Tap any character to see the animation",
+  kdz: "Tap any character to see the animation",
+};
+const PAGE8_TAPS = [
+  {
+    body: true,
+    play: ["shake8", "sadP8"],
+    keep: ["shake8", "sadP8"],
+    stop: ["idle8", "idleR8"],
+    loop: false,
+    sfx: "../../assets/sounds/sfx/girl_cry.mp3",
+  }
+];
 
 // 15. Page 9 (target index 8)
 const PAGE9_MODEL = "../../assets/models/page9/page9.glb";
@@ -245,7 +304,7 @@ const PAGE9_TAPS = [
   {
     body: true,
     play: ["shake9", "lightning", "rain"],
-    keep: ["lightning", "rain"],
+    keep: ["lightning", "rain", "shake9"],
     stop: ["idle9"],
     loop: false,
     sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
@@ -296,7 +355,15 @@ const PAGE11_TAP_HINT = {
   en: "Tap Robinson to see the animation",
   kdz: "Tap Robinson to see the animation",
 };
-const PAGE11_TAPS = [{ body: true, play: ["fall"], stop: ["idleR11"], loop: false }];
+const PAGE11_TAPS = [
+  { 
+    body: true, 
+    play: ["fall"], 
+    stop: ["idleR11"], 
+    loop: false,
+    sfx: "../../assets/sounds/sfx/jump-in-to-water.mp3",
+  },
+];
 
 // 18. Page 12 (target index 11)
 const PAGE12_MODEL = "../../assets/models/page12/page12.glb";
@@ -373,6 +440,7 @@ const PAGES = [
     position: PAGE5_POSITION,
     idle: PAGE5_IDLE,
     taps: PAGE5_TAPS,
+    tapHint: PAGE5_TAP_HINT,
   },
   {
     model: PAGE6_MODEL,
@@ -391,6 +459,7 @@ const PAGES = [
     position: PAGE7_POSITION,
     idle: PAGE7_IDLE,
     taps: PAGE7_TAPS,
+    tapHint: PAGE7_TAP_HINT,
   },
   {
     model: PAGE8_MODEL,
@@ -400,6 +469,7 @@ const PAGES = [
     position: PAGE8_POSITION,
     idle: PAGE8_IDLE,
     taps: PAGE8_TAPS,
+    tapHint: PAGE8_TAP_HINT,
   },
   {
     model: PAGE9_MODEL,

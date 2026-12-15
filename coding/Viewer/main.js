@@ -50,7 +50,11 @@ const PAGES = [
   page(2, {
     model: "../../assets/models/page2/page2.glb",
     clips: ["rIdle2", "sIdle"],
-    tap: { body: true, play: ["rHappyWalk", "sWalk"], stop: ["rIdle2", "sIdle"] },
+    tap: { 
+      body: true, 
+      play: ["rHappyWalk", "sWalk"], 
+      keep: ["rHappyWalk", "sWalk"],
+      stop: ["rIdle2", "sIdle"] },
     tapHint: {
       ms: "Ketik mana-mana watak untuk lihat animasi",
       en: "Tap any character to see the animation",
@@ -61,11 +65,11 @@ const PAGES = [
   // 3. Page 3
   page(3, {
     model: "../../assets/models/page3/page3.glb",
-    clips: ["iIdle", "rWalking", "sWalk3"],
+    clips: ["Jealous", "rWalking", "sWalk3"],
     tap: {
       body: true,
-      play: ["iLooking"],
-      stop: ["iIdle"],
+      play: ["Peek"],
+      stop: ["Jealous"],
       sfx: "../../assets/sounds/sfx/rustling_bushes.mp3",
     },
     tapHint: {
@@ -82,9 +86,10 @@ const PAGES = [
     tap: {
       body: true,
       play: ["focus", "rain", "lightning"],
-      keep: ["rain", "lightning"],
+      keep: ["focus","rain", "lightning"],
       stop: ["idleR4"],
       sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
+      sfx2: "../../assets/sounds/sfx/sigh.mp3",
     },
     tapHint: {
       ms: "Ketik Robinson untuk lihat animasi",
@@ -94,13 +99,75 @@ const PAGES = [
     audio: null,
   }),
   // 5. Page 5
-  page(5),
+  page(5, {
+    model: "../../assets/models/page5/page5.glb",
+    clips: ["iP5", "Rp5", "Odu_Idle"],
+    tap: { 
+      body: true, 
+      play: ["Odu_Raise Hand", "Scene"],
+      keep: ["Odu_Raise Hand", "Scene"], 
+      stop: ["Odu_Idle"],
+      sfx: "../../assets/sounds/sfx/whisper.mp3",
+    },
+    tapHint: {
+      ms: "Ketik Odu untuk lihat animasi",
+      en: "Tap Odu to see the animation",
+      kdz: "Tap Odu to see the animation",
+    },
+    audio: null,
+  }),
   // 6. Page 6
-  page(6),
+  page(6, {
+    model: "../../assets/models/page6/page6.glb",
+    clips: ["Idle", "IdleO"],
+    tap: { 
+      body: true, 
+      play: ["Give", "Accept"],
+      keep: ["Give", "Accept"], 
+      stop: ["Idle", "IdleO"] },
+    tapHint: {
+      ms: "Ketik mana-mana watak untuk lihat animasi",
+      en: "Tap any character to see the animation",
+      kdz: "Tap any character to see the animation",
+    },
+    audio:  "../../assets/sounds/sfx/cricket.mp3",
+  }),
   // 7. Page 7
-  page(7),
+  page(7, {
+    model: "../../assets/models/page7/page7.glb",
+    clips: ["rP7"],
+    tap: { 
+      body: true, 
+      play: ["rStress5"], 
+      stop: ["rP7"],
+      sfx: "../../assets/sounds/sfx/sigh.mp3",
+    },
+    tapHint: {
+      ms: "Ketik Robinson untuk lihat animasi",
+      en: "Tap Robinson to see the animation",
+      kdz: "Tap Robinson to see the animation",
+    },
+    audio: null,
+  }),
   // 8. Page 8
-  page(8),
+  page(8, {
+    model: "../../assets/models/page8/page8.glb",
+    clips: ["idle8", "idleR8"],
+    tap: { 
+      body: true, 
+      play: ["shake8", "sadP8"],
+      keep: ["shake8", "sadP8"],
+      stop: ["idle8", "idleR8"],
+      loop: false,
+      sfx: "../../assets/sounds/sfx/girl_cry.mp3",
+    },
+    tapHint: {
+      ms: "Ketik mana-mana watak untuk lihat animasi",
+      en: "Tap any character to see the animation",
+      kdz: "Tap any character to see the animation",
+    },
+    audio: "../../assets/sounds/sfx/relaxing_river.mp3",
+  }),
   // 9. Page 9
   page(9, {
     model: "../../assets/models/page9/page9.glb",
@@ -108,9 +175,10 @@ const PAGES = [
     tap: { 
       body: true, 
       play: ["shake9", "rain", "lightning"],
-      keep: ["rain", "lightning"], 
+      keep: ["rain", "lightning", "shake9"], 
       stop: ["idle9"],
       sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
+      sfx2: "../../assets/sounds/sfx/girl_cry.mp3",
     },
     tapHint: {
       ms: "Ketik Robinson untuk lihat animasi",
@@ -142,7 +210,11 @@ const PAGES = [
   page(11, {
     model: "../../assets/models/page11/page11.glb",
     clips: ["idleR11"],
-    tap: { body: true, play: ["fall"], stop: ["idleR11"] },
+    tap: { 
+      body: true, 
+      play: ["fall"], 
+      stop: ["idleR11"],
+      sfx: "../../assets/sounds/sfx/jump-in-to-water.mp3",},
     tapHint: {
       ms: "Ketik Robinson untuk lihat animasi",
       en: "Tap Robinson to see the animation",
