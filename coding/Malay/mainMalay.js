@@ -188,7 +188,7 @@ const PAGE5_NARRATOR = {
 };
 const PAGE5_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE5_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE5_IDLE = ["iP5", "Rp5", "Odu_Idle", "Scene"];
+const PAGE5_IDLE = ["iP5", "Rp5", "Odu_Idle"];
 const PAGE5_TAP_HINT = {
   ms: "Ketik Odu untuk lihat animasi",
   en: "Tap Odu to see the animation",
