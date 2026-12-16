@@ -181,9 +181,9 @@ const PAGES = [
       sfx2: "../../assets/sounds/sfx/girl_cry.mp3",
     },
     tapHint: {
-      ms: "Ketik Robinson untuk lihat animasi",
-      en: "Tap Robinson to see the animation",
-      kdz: "Tap Robinson to see the animation",
+      ms: "Ketik Solungkoi untuk lihat animasi",
+      en: "Tap Solungkoi to see the animation",
+      kdz: "Tap Solungkoi to see the animation",
     },
     audio: null,
   }),

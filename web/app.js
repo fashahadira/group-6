@@ -328,12 +328,41 @@
     });
   }
 
-  // 9. AR and 3D buttons
-  $$("[data-mode]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const c = document.documentElement.lang === "ms" ? "ms" : "en";
-        location.href = (b.dataset.mode === "ar" ? AR_PAGE[c] : VIEWER_PAGE) + "?lang=" + c;
-      }),
-  );
+  // 9. AR and 3D buttons: choose the language first, then open the page
+  const chooseLanguage = (mode) => {
+    const box = document.createElement("dialog");
+    box.style.cssText =
+      "border:0;border-radius:20px;padding:20px;width:min(300px,85vw);background:#12452f;color:#fff;text-align:center";
+    box.innerHTML =
+      '<p style="margin:0 0 14px;font-weight:700">Pilih bahasa · Choose language</p>';
+
+    const add = (text, action, main) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      b.style.cssText =
+        "display:block;width:100%;margin-top:10px;padding:13px;border-radius:30px;font:inherit;font-weight:700;cursor:pointer;border:2px solid #fff;" +
+        (main ? "background:#fff;color:#12452f" : "background:transparent;color:#fff");
+      b.onclick = action;
+      box.appendChild(b);
+    };
+
+    [
+      ["ms", "Bahasa Melayu"],
+      ["en", "English"],
+      ["kdz", "Kadazandusun"],
+    ].forEach(([code, name]) =>
+      add(name, () => {
+        box.close();
+        location.href = (mode === "ar" ? AR_PAGE[code] : VIEWER_PAGE) + "?lang=" + code;
+      }, true),
+    );
+    add("✕", () => box.close(), false);
+
+    box.addEventListener("close", () => box.remove());
+    document.body.appendChild(box);
+    box.showModal();
+  };
+
+  $$("[data-mode]").forEach((b) => (b.onclick = () => chooseLanguage(b.dataset.mode)));
 })();
