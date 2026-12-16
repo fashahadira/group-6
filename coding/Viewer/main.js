@@ -152,14 +152,14 @@ const PAGES = [
   // 8. Page 8
   page(8, {
     model: "../../assets/models/page8/page8.glb",
-    clips: ["idle8", "idleR8"],
+    clips: ["sleep8", "idleR8"],
     tap: { 
       body: true, 
-      play: ["shake8", "sadP8"],
-      keep: ["shake8", "sadP8"],
-      stop: ["idle8", "idleR8"],
+      play: ["struggle8", "sadP8"],
+      keep: ["struggle8", "sadP8"],
+      stop: ["sleep8", "idleR8"],
       loop: false,
-      sfx: "../../assets/sounds/sfx/girl_cry.mp3",
+      sfx: "../../assets/sounds/sfx/girl_cry1.mp3",
     },
     tapHint: {
       ms: "Ketik mana-mana watak untuk lihat animasi",
@@ -225,12 +225,18 @@ const PAGES = [
   // 12. Page 12
   page(12, {
     model: "../../assets/models/page12/page12.glb",
-    clips: ["intgAction", "plsAction", "m1p12", "m3p12", "idle"],
-    tap: { body: true, play: ["talk"], stop: ["idle"] },
+    clips: ["budakIdle12", "polisIdle12", "m1p12", "m3p12", "idle"],
+    tap: { 
+      body: true, 
+      play: ["talk", "budakGrab12", "polisGrab12"],
+      keep: ["talk", "budakGrab12", "polisGrab12"],
+      stop: ["idle", "budakIdle12", "polisIdle12"],
+      sfx: "../../assets/sounds/sfx/man_cry1.mp3",
+    },
     tapHint: {
-      ms: "Ketik polis untuk lihat animasi",
-      en: "Tap Police to see the animation",
-      kdz: "Tap Police to see the animation",
+      ms: "Ketik polis atau Intang untuk lihat animasi",
+      en: "Tap Police or Intang to see the animation",
+      kdz: "Tap Police or Intang to see the animation",
     },
     audio: "../../assets/sounds/sfx/sabah.mp3",
   }),

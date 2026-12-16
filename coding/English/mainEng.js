@@ -268,7 +268,7 @@ const PAGE8_NARRATOR = {
 };
 const PAGE8_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE8_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE8_IDLE = ["idle8", "idleR8"];
+const PAGE8_IDLE = ["sleep8", "idleR8"];
 const PAGE8_TAP_HINT = {
   ms: "Ketik mana-mana watak untuk lihat animasi",
   en: "Tap any character to see the animation",
@@ -277,11 +277,11 @@ const PAGE8_TAP_HINT = {
 const PAGE8_TAPS = [
   {
     body: true,
-    play: ["shake8", "sadP8"],
-    keep: ["shake8", "sadP8"],
-    stop: ["idle8", "idleR8"],
+    play: ["struggle8", "sadP8"],
+    keep: ["struggle8", "sadP8"],
+    stop: ["sleep8", "idleR8"],
     loop: false,
-    sfx: "../../assets/sounds/sfx/girl_cry.mp3",
+    sfx: "../../assets/sounds/sfx/girl_cry1.mp3",
   }
 ];
 
@@ -376,18 +376,20 @@ const PAGE12_NARRATOR = {
 };
 const PAGE12_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE12_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE12_IDLE = ["intgAction", "plsAction", "m1p12", "m3p12", "idle"];
+const PAGE12_IDLE = ["budakIdle12", "polisIdle12", "m1p12", "m3p12", "idle"];
 const PAGE12_TAP_HINT = {
-  ms: "Ketik polis untuk lihat animasi",
-  en: "Tap Police to see the animation",
-  kdz: "Tap Police to see the animation",
+  ms: "Ketik polis atau Intang untuk lihat animasi",
+  en: "Tap Police or Intang to see the animation",
+  kdz: "Tap Police or Intang to see the animation",
 };
 const PAGE12_TAPS = [
   { 
     body: true, 
-    play: ["talk"], 
-    stop: ["idle"], 
-    loop: false 
+    play: ["talk", "budakGrab12", "polisGrab12"],
+    keep: ["talk", "budakGrab12", "polisGrab12"],
+    stop: ["idle", "budakIdle12", "polisIdle12"], 
+    loop: false,
+    sfx: "../../assets/sounds/sfx/man_cry1.mp3",
   },
 ];
 
