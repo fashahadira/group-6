@@ -1024,7 +1024,7 @@ const playTap = (state, tap) => {
 const states = new Map();
 let currentPage = null;
 let lastPage = null;          // last page the camera has seen (kept when the picture is lost)
-const KEEP_MODELS = 2;        // models kept ready in memory: the page you read + the next one
+const KEEP_MODELS = 1;        // only the page being read (saves phone memory)
 
 // Keep only the page being read and the next page(s) in memory; free the rest.
 const trimModels = () => {
@@ -1034,15 +1034,9 @@ const trimModels = () => {
   });
 };
 
-// Build the NEXT page in the background while the reader is on this one.
-const warmNext = (page) => {
-  const next = page + 1;
-  if (next > PAGE_COUNT) return;
-  setTimeout(() => {
-    const s = states.get(next);
-    if (s && s.status === "new") prepareModel(next);
-  }, 800);
-};
+// Is this still the page the reader wants?
+const isWanted = (page) => page === (currentPage || lastPage || 1);
+let loadQueue = Promise.resolve(); // load only ONE model at a time
 
 // 47. Create the anchor of one page
 const createPage = (mindarThree, targetIndex) => {
@@ -1084,7 +1078,6 @@ const createPage = (mindarThree, targetIndex) => {
     if (state.status === "ready") {
       showText(pageLabel(page));
       playPageAudio(page);
-      warmNext(page);
     } else if (state.status === "error") {
       showText(`${TEXT.page} ${page} ${TEXT.noModel}`);
       playPageAudio(page);
@@ -1151,7 +1144,7 @@ const releaseModel = (state) => {
 };
 
 // 50. Prepare (load) the model of a page
-const prepareModel = async (page) => {
+const prepareModel = (page) => {
   const state = states.get(page);
   const config = PAGES[page - 1];
   if (state.status === "loading") return;
@@ -1161,10 +1154,20 @@ const prepareModel = async (page) => {
   }
 
   state.status = "loading";
+  loadQueue = loadQueue.then(async () => {
+  // The reader already flipped away: do not load it.
+  if (!isWanted(page)) {
+    state.status = "new";
+    return;
+  }
   try {
     const model = await loadModel(config);
-    // Keep the model even if the picture was lost while loading:
-    // it stays hidden until the picture is found again.
+    // Flipped away while loading: free it at once.
+    if (!isWanted(page)) {
+      disposeScene(model.scene);
+      state.status = "new";
+      return;
+    }
     state.anchor.group.add(model.scene);
     state.model = model;
     setupAnimations(state, config, model);
@@ -1172,7 +1175,6 @@ const prepareModel = async (page) => {
     if (currentPage === page) {
       showText(pageLabel(page));
       playPageAudio(page);
-      warmNext(page);
     }
   } catch (error) {
     console.warn(`Page ${page}: no model (${config.model})`, error);
@@ -1182,6 +1184,8 @@ const prepareModel = async (page) => {
       playPageAudio(page);
     }
   }
+  });
+  return loadQueue;
 };
 
 // 51. Touch and mouse controls (tap, drag, pinch, wheel)
@@ -1345,6 +1349,24 @@ const startRenderingLoop = (renderer, scene, camera) => {
   });
 };
 
+// 52b. Recover when the phone takes away the camera or graphics memory
+const recoverFromWhiteScreen = (renderer) => {
+  const reload = () => location.reload();
+  renderer.domElement.addEventListener("webglcontextlost", reload);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    const video = document.querySelector("#ar-container video");
+    const track = video && video.srcObject && video.srcObject.getVideoTracks()[0];
+    if (!track || track.readyState === "ended") reload();
+    else video.play().catch(reload);
+  });
+};
+
+// Coming back with the Back button can restore a dead page: load it fresh.
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) location.reload();
+});
+
 // 53. Start AR
 const start = async () => {
   const mindarThree = initializeMindAR();
@@ -1372,6 +1394,11 @@ const start = async () => {
   applyMute();
 
   await mindarThree.start();
+
+  // Draw fewer pixels on high-density screens (less GPU memory and heat).
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  window.dispatchEvent(new Event("resize"));
+  recoverFromWhiteScreen(renderer);
   startRenderingLoop(renderer, scene, camera);
 
   // Warm up while the reader is still looking for the first picture:
