@@ -136,7 +136,7 @@ const PAGE3_NARRATOR = {
 };
 const PAGE3_SCALE = { x: 0.035, y: 0.035, z: 0.035 };
 const PAGE3_POSITION = { x: 0, y: 0, z: 0 };
-const PAGE3_IDLE = ["Jealous", "rWalking"];
+const PAGE3_IDLE = ["Jealous", "rWalking", "sWalk3"];
 const PAGE3_TAP_HINT = {
   ms: "Ketik Intang untuk lihat animasi",
   en: "Tap Intang to see the animation",
