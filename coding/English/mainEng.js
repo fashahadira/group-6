@@ -652,6 +652,7 @@ const replayScene = (state) => {
       scene = state.model.scene;
     state.zoom = 1;
     scene.rotation.y = 0;
+    scene.rotation.x = Math.PI / 2; // undo up/down tilt
     scene.scale.set(base.x, base.y, base.z);
     scene.position.z = PAGES[currentPage - 1].position.z + scene.userData.half * base.y;
   }
@@ -1200,6 +1201,7 @@ const setupGestures = (renderer, camera) => {
   const point = new THREE.Vector3();
   const pointers = new Map();
   let lastX = 0;
+  let lastY = 0;
   let lastDistance = 0;
   let startX = 0,
     startY = 0,
@@ -1292,6 +1294,7 @@ const setupGestures = (renderer, camera) => {
       wasGesture = false;
     }
     lastX = e.clientX;
+    lastY = e.clientY;
     if (pointers.size === 2) {
       lastDistance = distance();
       wasGesture = true;
@@ -1308,7 +1311,12 @@ const setupGestures = (renderer, camera) => {
     if (pointers.size === 1) {
       if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) wasGesture = true;
       s.model.scene.rotation.y += (e.clientX - lastX) * TURN_SPEED;
+      // Up/down drag: tilt only, the position does not change.
+      // Math.PI / 2 is the normal pose; allow half a turn each way.
+      const tilt = s.model.scene.rotation.x + (e.clientY - lastY) * TURN_SPEED;
+      s.model.scene.rotation.x = Math.min(Math.PI * 1.5, Math.max(-Math.PI / 2, tilt));
       lastX = e.clientX;
+      lastY = e.clientY;
     } else if (pointers.size === 2) {
       const d = distance();
       setZoom(s, s.zoom * (d / lastDistance));
@@ -1330,7 +1338,11 @@ const setupGestures = (renderer, camera) => {
     )
       tapOnModel(e, s);
     pointers.delete(e.pointerId);
-    if (pointers.size === 1) lastX = [...pointers.values()][0].x;
+    if (pointers.size === 1) {
+      const [rest] = [...pointers.values()];
+      lastX = rest.x;
+      lastY = rest.y;
+    }
   };
   window.addEventListener("pointerup", release);
   window.addEventListener("pointercancel", release);
