@@ -175,6 +175,7 @@ const PAGE4_TAPS = [
     keep: ["focus","rain", "lightning"],
     stop: ["idleR4"],
     loop: false,
+    sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
   },
 ];
 
