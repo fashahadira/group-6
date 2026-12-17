@@ -176,6 +176,7 @@ const PAGE4_TAPS = [
     stop: ["idleR4"],
     loop: false,
     sfx: "../../assets/sounds/sfx/rain_thunder.mp3",
+    sfx2: "../../assets/sounds/sfx/sigh.mp3",
   },
 ];
 
